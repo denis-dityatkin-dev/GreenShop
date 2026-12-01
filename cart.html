@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="favicon.png" type="image/png" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.7.1/nouislider.min.css"
+    />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="fonts/font.css" />
+    <link rel="stylesheet" href="css/main.css" />
+    <title>Shopping Cart</title>
+  </head>
+  <body>
+    <div class="wrapper">
+      <header id="navbar" class="header">
+        <div class="header__container">
+          <a data-goto=".wrapper" href="#" class="header__logo logo">
+            <img src="./images/logo.svg" alt="logo" />
+          </a>
+          <div class="header__menu menu menu-header">
+            <nav id="menu" class="menu-header__body menu__body">
+              <ul class="menu-header__list menu__list">
+                <li class="menu-header__item menu__item">
+                  <a href="index.html" class="menu__link">Home</a>
+                </li>
+                <li class="menu-header__item menu__item">
+                  <a href="shop.html" class="menu__link active-link">Shop</a>
+                </li>
+                <li class="menu-header__item menu__item">
+                  <a data-goto="" href="index.html" class="menu__link">Plant Care</a>
+                </li>
+                <li class="menu-header__item menu__item">
+                  <a data-goto="" href="index.html" class="menu__link">Blogs</a>
+                </li>
+              </ul>
+              <div class="header__actions-hide">
+                <!-- ИСПРАВЛЕНО: классы вместо id -->
+                <a href="cart.html" class="actions-header__item actions-header__cart icon-busket headerCartBtn">
+                  <span class="cart-counter headerCartCount">0</span>
+                </a>
+                <a href="#" class="button actions-header__item actions-header__login icon-logout">Login</a>
+              </div>
+            </nav>
+          </div>
+          <div class="header__actions actions-header">
+            <a href="#" class="actions-header__item actions-header__search icon-search"></a>
+            <!-- ИСПРАВЛЕНО: классы вместо id -->
+            <a href="cart.html" class="actions-header__item actions-header__cart-hide icon-busket headerCartBtn">
+              <span class="cart-counter headerCartCount">0</span>
+            </a>
+            <a href="#" class="button actions-header__login actions-header__login-hide icon-logout">Login</a>
+          </div>
+          <div class="header__button">
+            <button type="button" class="menu__icon icon-menu">
+              <span></span>
+            </button>
+          </div>
+        </div>
+      </header>
+      
+      <main class="main">
+        <section class="cart anim">
+          <div class="cart__container">
+            <div class="cart__title anim--right">
+              <a href="index.html">Home</a> / Shop / Shopping Cart
+            </div>
+            <div class="cart__body" id="cartItemsContainer">
+              <!-- Сюда JS рендерит таблицу и итоги -->
+            </div>
+          </div>
+        </section>
+
+        <section class="releted anim">
+          <div class="releted__container">
+              <div class="releted__slider swiper">
+                <div class="swiper-wrapper">
+                    <!-- КАРТОЧКИ ТОВАРОВ (оставил как в вашем коде) -->
+                    <div class="swiper-slide">
+                        <a href="#" class="releted__image">
+                            <img src="./images/releted/releted-1.png" alt="Beach Spider Lily" />
+                        </a>
+                        <div class="releted__body">
+                          <div class="releted__title">Beach Spider Lily</div>
+                          <div class="releted__price">$129.00</div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <a href="#" class="releted__image">
+                            <img src="./images/releted/releted-2.png" alt="Blushing Bromeliad" />
+                        </a>
+                        <div class="releted__body">
+                          <div class="releted__title">Blushing Bromeliad</div>
+                          <div class="releted__price">$139.00</div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <a href="#" class="releted__image">
+                            <img src="./images/releted/releted-3.png" alt="Aluminum Plant" />
+                        </a>
+                        <div class="releted__body">
+                          <div class="releted__title">Aluminum Plant</div>
+                          <div class="releted__price">$179.00</div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <a href="#" class="releted__image">
+                            <img src="./images/releted/releted-4.png" alt="Bird's Nest Fern" />
+                        </a>
+                        <div class="releted__body">
+                          <div class="releted__title">Bird's Nest Fern</div>
+                          <div class="releted__price">$99.00</div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <a href="#" class="releted__image">
+                            <img src="./images/releted/releted-5.png" alt="Chinese Evergreen" />
+                        </a>
+                        <div class="releted__body">
+                          <div class="releted__title">Chinese Evergreen</div>
+                          <div class="releted__price">$39.00</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="releted__bullets swiper-pagination "></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer anim">
+        <!-- Ваш футер оставлен без изменений -->
+        <div class="footer__container">
+          <div class="footer__header header-footer">
+            <div class="header-footer__items">
+              <article class="header-footer__item item-footer anim--delay">
+                <div class="item-footer__header-image"><img src="./images/footer/footer-1.svg" alt="flower" /></div>
+                <h5 class="item-footer__header-title">Garden Care</h5>
+                <div class="item-footer__header-text"><p>We are an online plant shop offering a wide range of cheap and trendy plants.</p></div>
+              </article>
+              <article class="header-footer__item item-footer anim--delay">
+                <div class="item-footer__header-image"><img src="./images/footer/footer-2.svg" alt="flower" /></div>
+                <h5 class="item-footer__header-title">Plant Renovation</h5>
+                <div class="item-footer__header-text"><p>We are an online plant shop offering a wide range of cheap and trendy plants.</p></div>
+              </article>
+              <article class="header-footer__item item-footer anim--delay">
+                <div class="item-footer__header-image"><img src="./images/footer/footer-3.svg" alt="flower" /></div>
+                <h5 class="item-footer__header-title">Watering Graden</h5>
+                <div class="item-footer__header-text"><p>We are an online plant shop offering a wide range of cheap and trendy plants.</p></div>
+              </article>
+              <div class="header-footer__item header-footer__form form__footer">
+                <h5 class="form__footer-title anim--down">Would you like to join newsletters?</h5>
+                <form id="form" action="https://api.web3forms.com/submit" method="POST" class="form__footer-form footer-form__body validate-form anim--left">
+                  <div class="footer-form__item form__item">
+                    <label for="email" class="form__label"></label>
+                    <input autocomplete="off" id="email" type="email" placeholder="enter your email address..." name="email" class="footer-form__input form__input _req _email" />
+                  </div>
+                  <input type="hidden" name="access_key" value="5cadd7bf-4130-4122-a875-c67601816d4a" />
+                  <input type="hidden" name="to" value="den04101990@gmail.com" />
+                  <input type="hidden" name="subject" value="Новое сообщение с сайта" />
+                  <button type="submit" class="footer-form__button form__button button">Join</button>
+                </form>
+                <div class="form__footer-text anim--up"><p>We usually post offers and challenges in newsletter. We’re your online houseplant destination. We offer a wide range of houseplants and accessories shipped directly from our (green)house to yours!</p></div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="footer__main main-footer">
+            <a data-goto=".wrapper" href="#" class="main-footer__item logo anim--delay-left"><img src="./images/logo.svg" alt="logo" /></a>
+            <a href="#" class="main-footer__item icon-location anim--delay-left"><span>70 West Buckingham Ave.<br />Farmingdale, NY 11735</span></a>
+            <a href="mailto:contact@greenshop.com" class="main-footer__item icon-message anim--delay-left"><span>contact@greenshop.com</span></a>
+            <a href="tel:+8801911717490" class="main-footer__item icon-phone anim--delay-left"><span>+88 01911 717 490</span></a>
+          </div>
+          <div class="footer__bottom bottom-footer">
+            <div data-spollers="767.98" class="bottom-footer__items">
+              <div class="bottom-footer__item item-bottom anim--delay-up">
+                <button data-spoller type="button" class="item-bottom__button">My Account</button>
+                <ul class="item-bottom__list">
+                  <li class="item-bottom__link"><a href="#">My Account</a></li>
+                  <li class="item-bottom__link"><a href="#">Our stores</a></li>
+                  <li class="item-bottom__link"><a href="#">Contact us</a></li>
+                  <li class="item-bottom__link"><a href="#">Career</a></li>
+                  <li class="item-bottom__link"><a href="#">Specials</a></li>
+                </ul>
+              </div>
+              <div class="bottom-footer__item item-bottom anim--delay-up">
+                <button data-spoller type="button" class="item-bottom__button">Help &amp; Guide</button>
+                <ul class="item-bottom__list">
+                  <li class="item-bottom__link"><a href="#">Help Center</a></li>
+                  <li class="item-bottom__link"><a href="#">How to Buy</a></li>
+                  <li class="item-bottom__link"><a href="#">Shipping &amp; Delivery</a></li>
+                  <li class="item-bottom__link"><a href="#">Product Policy</a></li>
+                  <li class="item-bottom__link"><a href="#">How to Return</a></li>
+                </ul>
+              </div>
+              <div class="bottom-footer__item item-bottom anim--delay-up">
+                <button data-spoller type="button" class="item-bottom__button">Categories</button>
+                <ul class="item-bottom__list">
+                  <li class="item-bottom__link"><a href="#">House Plants</a></li>
+                  <li class="item-bottom__link"><a href="#">Potter Plants</a></li>
+                  <li class="item-bottom__link"><a href="#">Seeds</a></li>
+                  <li class="item-bottom__link"><a href="#">Small Plants</a></li>
+                  <li class="item-bottom__link"><a href="#">Accessories</a></li>
+                </ul>
+              </div>
+              <div class="bottom-footer__item bottom-footer__social social-bottom">
+                <div class="social-bottom__media media-bottom">
+                  <h5 class="media-bottom__title anim--left">Social Media</h5>
+                  <ul class="media-bottom__items">
+                    <li class="media-bottom__item anim--delay-left"><a href="#" class="media-bottom__item-link icon-facebook"></a></li>
+                    <li class="media-bottom__item anim--delay-left"><a href="#" class="media-bottom__item-link icon-instagram"></a></li>
+                    <li class="media-bottom__item anim--delay-left"><a href="#" class="media-bottom__item-link icon-twitter"></a></li>
+                    <li class="media-bottom__item anim--delay-left"><a href="#" class="media-bottom__item-link icon-linkedin"></a></li>
+                    <li class="media-bottom__item anim--delay-left"><a href="#" class="media-bottom__item-link icon-union"></a></li>
+                  </ul>
+                </div>
+                <div class="social-bottom__accept accept-bottom">
+                  <h5 class="accept-bottom__title media-bottom__title anim--down">We accept</h5>
+                  <div class="accept-bottom__image anim--up"><img src="./images/footer/accept.png" alt="sponsors" /></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="footer__copy">© 2021 GreenShop. All Rights Reserved.</div>
+        </div>
+      </footer>
+    </div>
+    
+    <!-- Мобильная нижняя навигация -->
+<nav class="mobile-nav">
+  <div class="mobile-nav__bg"></div>
+  <!-- Фон панели -->
+  <div class="mobile-nav__hole"></div>
+  <!-- Прозрачный круг (вырез) -->
+
+  <div class="mobile-nav__container">
+    <!-- 1. Главная -->
+    <a href="#" class="mobile-nav__link active" aria-label="Главная">
+      <span class="icon-home-mobile"></span>
+    </a>
+    
+    <!-- 2. Избранное -->
+    <a href="#" class="mobile-nav__link" aria-label="Избранное">
+      <span class="icon-heart-mobile"></span>
+    </a>
+
+    <!-- 3. Центральная кнопка (Сканер / Поиск) -->
+    <a
+      href="#"
+      class="mobile-nav__link mobile-nav__link--center"
+      aria-label="Сканер"
+    >
+      <span class="">
+        <img src="./images/footer/scan.svg" alt="scan" />
+      </span>
+    </a>
+
+    <!-- 4. ИСТОРИЯ / КОРЗИНА (Сюда переносим счетчик) -->
+    <a href="cart.html" class="mobile-nav__link headerCartBtn" aria-label="Корзина">
+      <span class="cart-counter headerCartCount">0</span>
+      <span class="icon-busket-mobile"></span>
+    </a>
+    
+    <!-- 5. Профиль -->
+    <a href="#" class="mobile-nav__link" aria-label="Профиль">
+      <span class="icon-user-mobile"></span>
+    </a>
+  </div>
+</nav>
+
+    <!-- Скрипты -->
+    <script src="js/components/burger.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="js/components/float-head.js"></script>
+    <script src="js/components/spoller.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.7.1/nouislider.min.js"></script>
+    <script src="js/range.js"></script>
+    <script src="js/select.js"></script>
+    <script src="js/components/filter.js"></script>
+    <script src="js/components/forms.js"></script>
+    <script src="js/mobile-nav-footer.js"></script>
+    <script src="js/components/anim.js"></script>
+    <script src="js/components/show-more.js"></script>
+    <script src="js/stars_rating.js"></script>
+    <script src="js/swiper-gallery.js"></script>
+    <script src="js/swiper-5-slides.js"></script>
+    <script src="js/counter.js"></script>
+    <!-- Подключаем файл с логикой корзины (он же и для shop.html) -->
+    <script src="js/cart-logic.js"></script>
+    <!-- Подключаем файл с рендером корзины -->
+    <script src="js/cart-page.js"></script>
+  </body>
+</html>

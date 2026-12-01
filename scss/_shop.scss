@@ -129,6 +129,10 @@ $maxWidthContainer: 1230;
 			object-fit: contain;
 			cursor: pointer;
 			mix-blend-mode: multiply;
+			transition: scale 0.5s;
+			&:hover{
+				scale: 1.05;
+			}
 		}
 
 		@media (max-width: 47.9988rem) {
@@ -795,4 +799,49 @@ body.modal-open {
             }
         }
     }
+}
+
+// =========
+
+/* Счетчик в хедере */
+#headerCartBtn {
+  position: relative;
+}
+
+.cart-counter {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: var(--green);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.cart-counter.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.cart-counter.bounce {
+  transform: scale(1.4);
+}
+
+/* Летящая картинка */
+.flying-item {
+  position: fixed;
+  z-index: 9999;
+  border-radius: 50%;
+  object-fit: cover;
+  pointer-events: none;
+  transition: all 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
 }

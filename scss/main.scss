@@ -4,6 +4,7 @@
 @import "font-icons"; // Импорт локального scss (без расширения)
 @import "burgers"; // Импорт локального scss
 @import "shop"; // Импорт локального scss
+@import "cart"; // Импорт локального scss
 @import "_anim";
 @import "_starReting";
 
@@ -2281,3 +2282,15 @@ body {
 // .product-gallery__thumbs .swiper-slide.swiper-slide-thumb-active {
 //   border-color: var(--green) !important;
 // }
+.headerCartBtn {
+  position: relative;
+}
+.mobile-nav__link.headerCartBtn {
+  position: relative;
+}
+
+.mobile-nav__link.headerCartBtn .cart-counter {
+  top: -5px;
+  right: -10px;
+  /* при необходимости подкорректируйте отступы для мобилки */
+}

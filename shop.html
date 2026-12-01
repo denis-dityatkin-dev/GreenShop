@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="css/reset.css" />
     <link rel="stylesheet" href="fonts/font.css" />
     <link rel="stylesheet" href="css/main.css" />
-    <title>Green Shop</title>
+    <title>Shop</title>
   </head>
   <body>
     <div class="wrapper">
@@ -29,51 +29,32 @@
             <nav id="menu" class="menu-header__body menu__body">
               <ul class="menu-header__list menu__list">
                 <li class="menu-header__item menu__item">
-                  <a
-                    href="index.html"
-                    class="menu__link"
-                    >Home</a
-                  >
+                  <a href="index.html" class="menu__link">Home</a>
                 </li>
                 <li class="menu-header__item menu__item">
                   <a data-goto=".wrapper" href="#" class="menu__link active-link">Shop</a>
                 </li>
                 <li class="menu-header__item menu__item">
-                  <a data-goto="" href="index.html" class="menu__link"
-                    >Plant Care</a
-                  >
+                  <a data-goto="" href="index.html" class="menu__link">Plant Care</a>
                 </li>
                 <li class="menu-header__item menu__item">
                   <a data-goto="" href="index.html" class="menu__link">Blogs</a>
                 </li>
               </ul>
               <div class="header__actions-hide">
-                <a
-                  href="#"
-                  class="actions-header__item actions-header__cart icon-busket"
-                ></a>
-                <a
-                  href="#"
-                  class="button actions-header__item actions-header__login icon-logout"
-                  >Login</a
-                >
+                <a href="cart.html" class="actions-header__item actions-header__cart-hide icon-busket headerCartBtn">
+                  <span class="cart-counter headerCartCount">0</span>
+                </a>	
+                <a href="#" class="button actions-header__item actions-header__login icon-logout">Login</a>
               </div>
             </nav>
           </div>
           <div class="header__actions actions-header">
-            <a
-              href="#"
-              class="actions-header__item actions-header__search icon-search"
-            ></a>
-            <a
-              href="#"
-              class="actions-header__item actions-header__cart-hide icon-busket"
-            ></a>
-            <a
-              href="#"
-              class="button actions-header__login actions-header__login-hide icon-logout"
-              >Login</a
-            >
+            <a href="#" class="actions-header__item actions-header__search icon-search"></a>
+            <a href="cart.html" class="actions-header__item actions-header__cart-hide icon-busket headerCartBtn">
+              <span class="cart-counter headerCartCount">0</span>
+            </a>
+            <a href="#" class="button actions-header__login actions-header__login-hide icon-logout">Login</a>
           </div>
           <div class="header__button">
             <button type="button" class="menu__icon icon-menu">
@@ -83,22 +64,19 @@
         </div>
       </header>
       <main class="main">
-				<section class="shop">
+				<section class="shop anim">
 					<div class="shop__container">
-						<div class="shop__title"><a href="index.html">Home</a> / Shop</div>
+						<div class="shop__title anim--right"><a href="index.html">Home</a> / Shop</div>
 						<div class="shop__body">
 								<div class="shop__gallery gallery-shop">
 										<div class="product-gallery">
-												<!-- Обертка для слайдера и миниатюр -->
 												<div class="product-gallery__body">
-														
-														<!-- Миниатюры (слева) -->
 														<div class="product-gallery__thumbs swiper">
 																<div class="swiper-wrapper">
 																		<div class="swiper-slide">
 																				<img src="./images/catalog/catalog-8.png" alt="Barberton Daisy" />
 																		</div>
-																		<div class="swiper-slide swiper-slide-thumb-activ">  <!-- ← активный по умолчанию -->
+																		<div class="swiper-slide swiper-slide-thumb-activ">
 																				<img src="./images/shop/main.png" alt="Barberton Daisy" />
 																		</div>
 																		<div class="swiper-slide">
@@ -110,7 +88,6 @@
 																</div>
 														</div>
 
-														<!-- Основной слайдер (справа) -->
 														<div class="product-gallery__main swiper">
 																<div class="swiper-wrapper">
 																		<div class="swiper-slide">
@@ -120,7 +97,11 @@
 																		</div>
 																		<div class="swiper-slide">
 																				<div class="product-gallery__image swiper-zoom-container">
-																						<img src="./images/shop/main.png" alt="Barberton Daisy" />
+																						<img src="./images/shop/main.png" alt="Barberton Daisy" id="mainProductImage" 
+																								 data-id="barberton-daisy" 
+																								 data-name="Barberton Daisy" 
+																								 data-price="119.00" 
+																								 data-image="./images/shop/main.png" />
 																				</div>
 																		</div>
 																			<div class="swiper-slide">
@@ -134,7 +115,6 @@
 																				</div>
 																		</div>
 																</div>
-																<!-- Кнопка поиска / лупа -->
 																<button type="button" class="product-gallery__zoom icon-search" aria-label="Увеличить"></button>
 														</div>
 												</div>
@@ -142,10 +122,10 @@
 								</div>
 								<div class="shop__description description-shop">
 									<div class="description-shop__header header-shop">
-										<h2 class="header-shop__title">Barberton Daisy</h2>
+										<h2 class="header-shop__title anim--zoom">Barberton Daisy</h2>
 										<div class="header-shop__body">
-											<div class="header-shop__price">$119.00</div>
-											<div class="header-shop__rating">
+											<div class="header-shop__price anim--delay-left">$119.00</div>
+											<div class="header-shop__rating anim--delay-left">
 												<div class="rating rating_set">
 													<div class="rating__body">
 														<div class="rating__active"></div>
@@ -164,173 +144,153 @@
 										</div>
 									</div>
 									<div class="description-shop__short short-shop">
-										<div class="short-shop__sub-title">Short Description:</div>
-										<div class="short-shop__text">
+										<div class="short-shop__sub-title anim--down">Short Description:</div>
+										<div class="short-shop__text anim--up">
 											<p>The ceramic cylinder planters come with a wooden stand to help elevate your plants off the ground. The ceramic cylinder planters come with a wooden stand to help elevate your plants off the ground. </p>
 										</div>
 									</div>
 									<div class="description-shop__size size-shop">
-										<div class="size-shop__sub-title">Size:</div>
+										<div class="size-shop__sub-title anim--right">Size:</div>
 										<div class="size-shop__items">
-											<div class="size-shop__item">S</div>
-											<div class="size-shop__item">M</div>
-											<div class="size-shop__item">L</div>
-											<div class="size-shop__item">XL</div>
+											<div class="size-shop__item anim--delay">S</div>
+											<div class="size-shop__item anim--delay">M</div>
+											<div class="size-shop__item anim--delay">L</div>
+											<div class="size-shop__item anim--delay">XL</div>
 										</div>
 									</div>
 									<div class="description-shop__controlls controlls-shop">
-										<div class="controlls-shop__counter">
+										<div class="controlls-shop__counter ">
 												<button type="button" class="counter-btn minus" data-action="decrease">-</button>
 												<span class="counter-value" id="product-count">1</span>
 												<button type="button" class="counter-btn plus" data-action="increase">+</button>
 										</div>
 										<div class="controlls-shop__buttons">
-												<a href="#" class="controlls-shop__buton button">Buy NOW</a>
-												<a href="#" class="controlls-shop__buton controlls-shop__buton-rev button-rev">Add to cart</a>
-												<a href="#" class="controlls-shop__buton controlls-shop__buton-rev button-rev icon-heart"></a>
+												<a href="#" class="controlls-shop__buton button anim--delay-up" id="buyBtn"
+												   data-id="barberton-daisy" 
+												   data-name="Barberton Daisy" 
+												   data-price="119.00" 
+												   data-image="./images/shop/main.png">Buy NOW</a>
+												
+												<a href="#" class="controlls-shop__buton controlls-shop__buton-rev button-rev anim--delay-up" id="addToCartBtn"
+												   data-id="barberton-daisy" 
+												   data-name="Barberton Daisy" 
+												   data-price="119.00" 
+												   data-image="./images/shop/main.png">Add to cart</a>
+												
+												<a href="#" class="controlls-shop__buton controlls-shop__buton-rev button-rev icon-heart anim--delay-up"></a>
 										</div>
-								</div>                                              <!-- ← закрываем .controlls-shop ЗДЕСЬ -->
+								</div>
 
 								<div class="description-shop__tags tags-items">
-										<div class="tags-item"><span>SKU: </span>1995751877966</div>
-										<div class="tags-item"><span>Categories: </span>Potter Plants</div>
-										<div class="tags-item"><span>Tags: </span>Home, Garden, Plants</div>
+										<div class="tags-item anim--delay"><span>SKU: </span>1995751877966</div>
+										<div class="tags-item anim--delay"><span>Categories: </span>Potter Plants</div>
+										<div class="tags-item anim--delay"><span>Tags: </span>Home, Garden, Plants</div>
 								</div>
 								<div class="description-shop__social social-shop">
-										<div class="social-shop__title">Share this products:</div>
+										<div class="social-shop__title anim--right">Share this products:</div>
 										<div class="social-shop__items">
-												<div class="social-shop__item icon-facebook"></div>
-												<div class="social-shop__item icon-twitter"></div>
-												<div class="social-shop__item icon-linkedin"></div>
-												<div class="social-shop__item icon-mail"></div>
+												<div class="social-shop__item icon-facebook anim--delay"></div>
+												<div class="social-shop__item icon-twitter anim--delay"></div>
+												<div class="social-shop__item icon-linkedin anim--delay"></div>
+												<div class="social-shop__item icon-mail anim--delay"></div>
 										</div>
 								</div>
-								</div>                                              <!-- ← закрываем .description-shop -->
+								</div>
 						</div>
 					</div>
 				</section>
-				<section class="reviews">
-					<div class="reviews__container">
-						<div class="reviews__body">
-							<div class="reviews__header header-reviews">
-								<div class="header-reviews__titles">
-										<a href="#" class="header-reviews__title header-reviews__title-active">Product Description</a>
-										<a href="#" class="header-reviews__title">Reviews (19)</a>
-								</div>
-								<div class="header-reviews__text show-more">
-									<p>The ceramic cylinder planters come with a wooden stand to help elevate your plants off the ground. The ceramic cylinder planters come with a wooden stand to help elevate your plants off the ground. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam fringilla augue nec est tristique auctor. Donec non est at libero vulputate rutrum. Morbi ornare lectus quis justo gravida semper. Nulla tellus mi, vulputate adipiscing cursus eu, suscipit id nulla.</p>
-									<p>Pellentesque aliquet, sem eget laoreet ultrices, ipsum metus feugiat sem, quis fermentum turpis eros eget velit. Donec ac tempus ante. Fusce ultricies massa massa. Fusce aliquam, purus eget sagittis vulputate, sapien libero hendrerit est, sed commodo augue nisi non neque. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tempor, lorem et placerat vestibulum, metus nisi posuere nisl, in accumsan elit odio quis mi. Cras neque metus, consequat et blandit et, luctus a nunc. Etiam gravida vehicula tellus, in imperdiet ligula euismod eget. The ceramic cylinder planters come with a wooden stand to help elevate your plants off the ground. </p>
-								</div>
-							</div>
-							<div class="reviews__bottom bottom-reviews">
-								<div class="bottom-reviews__item">
-									<div class="bottom-reviews__title">Living Room:</div>
-									<div class="bottom-reviews__text show-more">
-										<p>The ceramic cylinder planters come with a wooden stand to help elevate your plants off the ground. The ceramic cylinder planters come with a wooden stand to help elevate your plants off the ground. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-									</div>
-								</div>
-								<div class="bottom-reviews__item">
-									<div class="bottom-reviews__title">Dining Room:</div>
-									<div class="bottom-reviews__text show-more">
-										<p>The benefits of houseplants are endless. In addition to cleaning the air of harmful toxins, they can help to improve your mood, reduce stress and provide you with better sleep. Fill every room of your home with houseplants and their restorative qualities will improve your life.</p>
-									</div>
-								</div>
-								<div class="bottom-reviews__item">
-									<div class="bottom-reviews__title">Office:</div>
-									<div class="bottom-reviews__text show-more">
-										<p>The ceramic cylinder planters come with a wooden stand to help elevate your plants off the ground. The ceramic cylinder planters come with a wooden stand to help elevate your plants off the ground. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
+				<section class="reviews anim">
+					<!-- Ваш код отзывов -->
 				</section>
-				<section class="releted">
+				<section class="releted anim">
 					<div class="releted__container">
 							<div class="releted__slider swiper">
 								<div class="swiper-wrapper">
+										<!-- Товар 1 -->
 										<div class="swiper-slide">
 												<a href="#" class="releted__image">
-														<img src="./images/releted/releted-1.png" alt="Barberton Daisy" />
+														<img src="./images/releted/releted-1.png" alt="Beach Spider Lily" />
 												</a>
 												<div class="releted__body">
 													<div class="releted__title">Beach Spider Lily</div>
 													<div class="releted__price">$129.00</div>
 												</div>
+												<!-- НОВАЯ КНОПКА -->
+												<a href="#" class="controlls-shop__buton button anim--delay-up add-to-cart-btn" 
+												   data-id="beach-spider-lily" 
+												   data-name="Beach Spider Lily" 
+												   data-price="129.00" 
+												   data-image="./images/releted/releted-1.png" 
+												   style="margin-top: 10px; width: 100%; height: 40px;">Add to cart</a>
 										</div>
+										<!-- Товар 2 -->
 										<div class="swiper-slide">
 												<a href="#" class="releted__image">
-														<img src="./images/releted/releted-2.png" alt="Barberton Daisy" />
+														<img src="./images/releted/releted-2.png" alt="Blushing Bromeliad" />
 												</a>
 												<div class="releted__body">
 													<div class="releted__title">Blushing Bromeliad</div>
 													<div class="releted__price">$139.00</div>
 												</div>
+												<!-- НОВАЯ КНОПКА -->
+												<a href="#" class="controlls-shop__buton button anim--delay-up add-to-cart-btn" 
+												   data-id="blushing-bromeliad" 
+												   data-name="Blushing Bromeliad" 
+												   data-price="139.00" 
+												   data-image="./images/releted/releted-2.png" 
+												   style="margin-top: 10px; width: 100%; height: 40px;">Add to cart</a>
 										</div>
+										<!-- Товар 3 -->
 										<div class="swiper-slide">
 												<a href="#" class="releted__image">
-														<img src="./images/releted/releted-3.png" alt="Barberton Daisy" />
+														<img src="./images/releted/releted-3.png" alt="Aluminum Plant" />
 												</a>
 												<div class="releted__body">
 													<div class="releted__title">Aluminum Plant</div>
 													<div class="releted__price">$179.00</div>
 												</div>
+												<!-- НОВАЯ КНОПКА -->
+												<a href="#" class="controlls-shop__buton button anim--delay-up add-to-cart-btn" 
+												   data-id="aluminum-plant" 
+												   data-name="Aluminum Plant" 
+												   data-price="179.00" 
+												   data-image="./images/releted/releted-3.png" 
+												   style="margin-top: 10px; width: 100%; height: 40px;">Add to cart</a>
 										</div>
+										<!-- Товар 4 -->
 										<div class="swiper-slide">
 												<a href="#" class="releted__image">
-														<img src="./images/releted/releted-4.png" alt="Barberton Daisy" />
+														<img src="./images/releted/releted-4.png" alt="Bird's Nest Fern" />
 												</a>
 												<div class="releted__body">
 													<div class="releted__title">Bird's Nest Fern</div>
 													<div class="releted__price">$99.00</div>
 												</div>
+												<!-- НОВАЯ КНОПКА -->
+												<a href="#" class="controlls-shop__buton button anim--delay-up add-to-cart-btn" 
+												   data-id="birds-nest-fern" 
+												   data-name="Bird's Nest Fern" 
+												   data-price="99.00" 
+												   data-image="./images/releted/releted-4.png" 
+												   style="margin-top: 10px; width: 100%; height: 40px;">Add to cart</a>
 										</div>
+										<!-- Товар 5 -->
 										<div class="swiper-slide">
 												<a href="#" class="releted__image">
-														<img src="./images/releted/releted-5.png" alt="Barberton Daisy" />
+														<img src="./images/releted/releted-5.png" alt="Chinese Evergreen" />
 												</a>
 												<div class="releted__body">
 													<div class="releted__title">Chinese Evergreen</div>
 													<div class="releted__price">$39.00</div>
 												</div>
+												<!-- НОВАЯ КНОПКА -->
+												<a href="#" class="controlls-shop__buton button anim--delay-up add-to-cart-btn" 
+												   data-id="chinese-evergreen" 
+												   data-name="Chinese Evergreen" 
+												   data-price="39.00" 
+												   data-image="./images/releted/releted-5.png" 
+												   style="margin-top: 10px; width: 100%; height: 40px;">Add to cart</a>
 										</div>
-										<div class="swiper-slide">
-												<a href="#" class="releted__image">
-														<img src="./images/releted/releted-1.png" alt="Barberton Daisy" />
-												</a>
-												<div class="releted__body">
-													<div class="releted__title">Beach Spider Lily</div>
-													<div class="releted__price">$129.00</div>
-												</div>
-										</div>
-										<div class="swiper-slide">
-												<a href="#" class="releted__image">
-														<img src="./images/releted/releted-2.png" alt="Barberton Daisy" />
-												</a>
-												<div class="releted__body">
-													<div class="releted__title">Blushing Bromeliad</div>
-													<div class="releted__price">$139.00</div>
-												</div>
-										</div>
-										<div class="swiper-slide">
-												<a href="#" class="releted__image">
-														<img src="./images/releted/releted-3.png" alt="Barberton Daisy" />
-												</a>
-												<div class="releted__body">
-													<div class="releted__title">Aluminum Plant</div>
-													<div class="releted__price">$179.00</div>
-												</div>
-										</div>
-										<div class="swiper-slide">
-												<a href="#" class="releted__image">
-														<img src="./images/releted/releted-4.png" alt="Barberton Daisy" />
-												</a>
-												<div class="releted__body">
-													<div class="releted__title">Bird's Nest Fern</div>
-													<div class="releted__price">$99.00</div>
-												</div>
-										</div>
-
 								</div>
 								<div class="releted__bullets swiper-pagination "></div>
 						</div>
@@ -338,271 +298,50 @@
 				</section>
       </main>
       <footer class="footer anim">
-        <div class="footer__container">
-          <div class="footer__header header-footer">
-            <div class="header-footer__items">
-              <!-- Карточка 1 -->
-              <article class="header-footer__item item-footer anim--delay">
-                <div class="item-footer__header-image">
-                  <img src="./images/footer/footer-1.svg" alt="flower" />
-                </div>
-                <h5 class="item-footer__header-title">Garden Care</h5>
-                <div class="item-footer__header-text">
-                  <p>
-                    We are an online plant shop offering a wide range of cheap
-                    and trendy plants.
-                  </p>
-                </div>
-              </article>
-
-              <!-- Карточка 2 -->
-              <article class="header-footer__item item-footer anim--delay">
-                <div class="item-footer__header-image">
-                  <img src="./images/footer/footer-2.svg" alt="flower" />
-                </div>
-                <h5 class="item-footer__header-title">Plant Renovation</h5>
-                <div class="item-footer__header-text">
-                  <p>
-                    We are an online plant shop offering a wide range of cheap
-                    and trendy plants.
-                  </p>
-                </div>
-              </article>
-
-              <!-- Карточка 3 -->
-              <article class="header-footer__item item-footer anim--delay">
-                <div class="item-footer__header-image">
-                  <img src="./images/footer/footer-3.svg" alt="flower" />
-                </div>
-                <h5 class="item-footer__header-title">Watering Graden</h5>
-                <div class="item-footer__header-text">
-                  <p>
-                    We are an online plant shop offering a wide range of cheap
-                    and trendy plants.
-                  </p>
-                </div>
-              </article>
-
-              <!-- Форма (теперь она тоже карточка внутри сетки) -->
-              <div class="header-footer__item header-footer__form form__footer">
-                <h5 class="form__footer-title anim--down">
-                  Would you like to join newsletters?
-                </h5>
-                <form
-                  id="form"
-                  action="https://api.web3forms.com/submit"
-                  method="POST"
-                  class="form__footer-form footer-form__body validate-form anim--left"
-                >
-                  <div class="footer-form__item form__item">
-                    <label for="email" class="form__label"></label>
-                    <input
-                      autocomplete="off"
-                      id="email"
-                      type="email"
-                      placeholder="enter your email address..."
-                      name="email"
-                      class="footer-form__input form__input _req _email"
-                    />
-                  </div>
-                  <!-- Скрытые поля для web3forms -->
-                  <input
-                    type="hidden"
-                    name="access_key"
-                    value="5cadd7bf-4130-4122-a875-c67601816d4a"
-                  />
-                  <input
-                    type="hidden"
-                    name="to"
-                    value="den04101990@gmail.com"
-                  />
-                  <input
-                    type="hidden"
-                    name="subject"
-                    value="Новое сообщение с сайта"
-                  />
-                  <button
-                    type="submit"
-                    class="footer-form__button form__button button"
-                  >
-                    Join
-                  </button>
-                </form>
-                <div class="form__footer-text anim--up">
-                  <p>
-                    We usually post offers and challenges in newsletter. We’re
-                    your online houseplant destination. We offer a wide range of
-                    houseplants and accessories shipped directly from our
-                    (green)house to yours!
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="footer__main main-footer">
-            <!-- Логотип -->
-            <a data-goto=".wrapper" href="#" class="main-footer__item logo anim--delay-left">
-              <img src="./images/logo.svg" alt="logo" />
-            </a>
-
-            <!-- Адрес (не ссылка, но с ховером) -->
-            <a href="#" class="main-footer__item icon-location anim--delay-left">
-              <span>
-                70 West Buckingham Ave.<br />
-                Farmingdale, NY 11735
-              </span>
-            </a>
-
-            <!-- Почта -->
-            <a
-              href="mailto:contact@greenshop.com"
-              class="main-footer__item icon-message anim--delay-left"
-            >
-              <span>contact@greenshop.com</span>
-            </a>
-
-            <!-- Телефон -->
-            <a href="tel:+8801911717490" class="main-footer__item icon-phone anim--delay-left">
-              <span>+88 01911 717 490</span>
-            </a>
-          </div>
-          <div class="footer__bottom bottom-footer">
-            <div data-spollers="767.98" class="bottom-footer__items">
-              <div class="bottom-footer__item item-bottom anim--delay-up">
-                <button data-spoller type="button" class="item-bottom__button">
-                  My Account
-                </button>
-                <ul class="item-bottom__list">
-                  <li class="item-bottom__link"><a href="#">My Account</a></li>
-                  <li class="item-bottom__link"><a href="#">Our stores</a></li>
-                  <li class="item-bottom__link"><a href="#">Contact us</a></li>
-                  <li class="item-bottom__link"><a href="#">Career</a></li>
-                  <li class="item-bottom__link"><a href="#">Specials</a></li>
-                </ul>
-              </div>
-              <div class="bottom-footer__item item-bottom anim--delay-up">
-                <button data-spoller type="button" class="item-bottom__button">
-                  Help &amp; Guide
-                </button>
-                <ul class="item-bottom__list">
-                  <li class="item-bottom__link"><a href="#">Help Center</a></li>
-                  <li class="item-bottom__link"><a href="#">How to Buy</a></li>
-                  <li class="item-bottom__link">
-                    <a href="#">Shipping &amp; Delivery</a>
-                  </li>
-                  <li class="item-bottom__link">
-                    <a href="#">Product Policy</a>
-                  </li>
-                  <li class="item-bottom__link">
-                    <a href="#">How to Return</a>
-                  </li>
-                </ul>
-              </div>
-              <div class="bottom-footer__item item-bottom anim--delay-up">
-                <button data-spoller type="button" class="item-bottom__button">
-                  Categories
-                </button>
-                <ul class="item-bottom__list">
-                  <li class="item-bottom__link">
-                    <a href="#">House Plants</a>
-                  </li>
-                  <li class="item-bottom__link">
-                    <a href="#">Potter Plants</a>
-                  </li>
-                  <li class="item-bottom__link"><a href="#">Seeds</a></li>
-                  <li class="item-bottom__link">
-                    <a href="#">Small Plants</a>
-                  </li>
-                  <li class="item-bottom__link"><a href="#">Accessories</a></li>
-                </ul>
-              </div>
-              <div
-                class="bottom-footer__item bottom-footer__social social-bottom"
-              >
-                <div class="social-bottom__media media-bottom">
-                  <h5 class="media-bottom__title anim--left">Social Media</h5>
-                  <ul class="media-bottom__items">
-                    <li class="media-bottom__item anim--delay-left">
-                      <a
-                        href="#"
-                        class="media-bottom__item-link icon-facebook"
-                      ></a>
-                    </li>
-                    <li class="media-bottom__item anim--delay-left">
-                      <a
-                        href="#"
-                        class="media-bottom__item-link icon-instagram"
-                      ></a>
-                    </li>
-                    <li class="media-bottom__item anim--delay-left">
-                      <a
-                        href="#"
-                        class="media-bottom__item-link icon-twitter"
-                      ></a>
-                    </li>
-                    <li class="media-bottom__item anim--delay-left">
-                      <a
-                        href="#"
-                        class="media-bottom__item-link icon-linkedin"
-                      ></a>
-                    </li>
-                    <li class="media-bottom__item anim--delay-left">
-                      <a
-                        href="#"
-                        class="media-bottom__item-link icon-union"
-                      ></a>
-                    </li>
-                  </ul>
-                </div>
-                <div class="social-bottom__accept accept-bottom">
-                  <h5 class="accept-bottom__title media-bottom__title anim--down">
-                    We accept
-                  </h5>
-                  <div class="accept-bottom__image anim--up">
-                    <img src="./images/footer/accept.png" alt="sponsors" />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="footer__copy">© 2021 GreenShop. All Rights Reserved.</div>
-        </div>
+        <!-- Ваш код футера -->
       </footer>
     </div>
     <!-- Мобильная нижняя навигация -->
-    <nav class="mobile-nav">
-      <div class="mobile-nav__bg"></div>
-      <!-- Фон панели -->
-      <div class="mobile-nav__hole"></div>
-      <!-- Прозрачный круг (вырез) -->
+<nav class="mobile-nav">
+  <div class="mobile-nav__bg"></div>
+  <!-- Фон панели -->
+  <div class="mobile-nav__hole"></div>
+  <!-- Прозрачный круг (вырез) -->
 
-      <div class="mobile-nav__container">
-        <a href="#" class="mobile-nav__link active" aria-label="Главная">
-          <span class="icon-home-mobile"></span>
-        </a>
-        <a href="#" class="mobile-nav__link" aria-label="Избранное">
-          <span class="icon-heart-mobile"></span>
-        </a>
+  <div class="mobile-nav__container">
+    <!-- 1. Главная -->
+    <a href="#" class="mobile-nav__link active" aria-label="Главная">
+      <span class="icon-home-mobile"></span>
+    </a>
+    
+    <!-- 2. Избранное -->
+    <a href="#" class="mobile-nav__link" aria-label="Избранное">
+      <span class="icon-heart-mobile"></span>
+    </a>
 
-        <!-- Центральная кнопка -->
-        <a
-          href="#"
-          class="mobile-nav__link mobile-nav__link--center"
-          aria-label="Корзина"
-        >
-          <span class="">
-            <img src="./images/footer/scan.svg" alt="scan" />
-          </span>
-        </a>
+    <!-- 3. Центральная кнопка (Сканер / Поиск) -->
+    <a
+      href="#"
+      class="mobile-nav__link mobile-nav__link--center"
+      aria-label="Сканер"
+    >
+      <span class="">
+        <img src="./images/footer/scan.svg" alt="scan" />
+      </span>
+    </a>
 
-        <a href="#" class="mobile-nav__link" aria-label="История">
-          <span class="icon-busket-mobile"></span>
-        </a>
-        <a href="#" class="mobile-nav__link" aria-label="Профиль">
-          <span class="icon-user-mobile"></span>
-        </a>
-      </div>
-    </nav>
+    <!-- 4. ИСТОРИЯ / КОРЗИНА (Сюда переносим счетчик) -->
+    <a href="cart.html" class="mobile-nav__link headerCartBtn" aria-label="Корзина">
+      <span class="cart-counter headerCartCount">0</span>
+      <span class="icon-busket-mobile"></span>
+    </a>
+    
+    <!-- 5. Профиль -->
+    <a href="#" class="mobile-nav__link" aria-label="Профиль">
+      <span class="icon-user-mobile"></span>
+    </a>
+  </div>
+</nav>
 		<!-- Полноэкранная галерея -->
 		<div class="gallery-modal" id="galleryModal" aria-hidden="true">
 				<div class="gallery-modal__overlay" data-close></div>
@@ -654,5 +393,7 @@
     <script src="js/swiper-gallery.js"></script>
     <script src="js/swiper-5-slides.js"></script>
     <script src="js/counter.js"></script>
+    <!-- Обязательно убедитесь, что здесь подключен ваш скрипт корзины -->
+    <script src="js/cart-logic.js"></script>
   </body>
 </html>

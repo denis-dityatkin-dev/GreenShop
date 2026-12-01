@@ -1,60 +1,97 @@
-// "use strict"
+"use strict";
 
-// const options = {
-// 	root: null,
-// 	rootMargin: "0px 0px -50px 0px",
-// 	threshold: 0.2,
-// }
+/* ===== НАСТРОЙКИ ===== */
+const CONFIG = {
+  // true — анимация проигрывается каждый раз при входе во вьюпорт
+  // false — только один раз
+  repeat: true,
 
-// const callback = (entries, observer) => {
-// 	entries.forEach(entry => {
-// 		const currentElement = entry.target
-// 		if (entry.isIntersecting) {
-// 			currentElement.classList.add('--animate')
-// 		} else {
-// 			currentElement.classList.remove('--animate')
-// 		}
-// 	})
-// }
+  // true — полностью отключить анимации (классы --animate не добавляются)
+  disabled: false,
 
-// const observer = new IntersectionObserver(callback, options)
+  // true — убирать --animate при выходе из вьюпорта,
+  // чтобы при повторном входе анимация проигралась заново
+  // (если repeat: true, это обычно нужно)
+  removeOnExit: true,
+};
 
-// // Ищем секции с классом .anim (а не [class*="--anim"])
-// const animElements = document.querySelectorAll('.anim')
-// animElements.forEach(animElement => {
-// 	observer.observe(animElement)
-// })
-
-"use strict"
-
+/* ===== НАБЛЮДАТЕЛЬ ===== */
 const options = {
-	root: null,
-	rootMargin: "0px 0px 0px 0px", // убрал отрицательный отступ — он мешал срабатыванию
-	threshold: 0, // срабатывает при первом же касании вьюпорта (даже 1px)
-}
+  root: null,
+  rootMargin: "0px 0px 0px 0px",
+  threshold: 0,
+};
 
 const callback = (entries, observer) => {
-	entries.forEach(entry => {
-		const currentElement = entry.target
+  entries.forEach((entry) => {
+    const currentElement = entry.target;
 
-		if (entry.isIntersecting) {
-			// Добавляем --animate самой секции
-			currentElement.classList.add('--animate')
+    if (entry.isIntersecting) {
+      // Добавляем --animate самой секции
+      currentElement.classList.add("--animate");
 
-			// И всем вложенным элементам с классами anim--*
-			const children = currentElement.querySelectorAll('[class*="anim--"]')
-			children.forEach(child => child.classList.add('--animate'))
+      // И всем вложенным элементам с классами anim--*
+      const children = currentElement.querySelectorAll('[class*="anim--"]');
+      children.forEach((child) => child.classList.add("--animate"));
+    } else {
+      // Убираем классы при выходе, чтобы анимация проигралась заново
+      if (CONFIG.repeat && CONFIG.removeOnExit) {
+        currentElement.classList.remove("--animate");
 
-			// Отписываемся — анимация сработает только один раз
-			// observer.unobserve(currentElement)
-		}
-	})
+        const children = currentElement.querySelectorAll('[class*="anim--"]');
+        children.forEach((child) => child.classList.remove("--animate"));
+      }
+    }
+  });
+};
+
+const observer = new IntersectionObserver(callback, options);
+
+/* ===== ЗАПУСК / ОСТАНОВКА ===== */
+const animElements = document.querySelectorAll(".anim");
+
+function startObserver() {
+  if (CONFIG.disabled) return;
+  animElements.forEach((el) => observer.observe(el));
 }
 
-const observer = new IntersectionObserver(callback, options)
+function stopObserver() {
+  animElements.forEach((el) => {
+    observer.unobserve(el);
+    el.classList.remove("--animate");
+    el.querySelectorAll('[class*="anim--"]').forEach((child) =>
+      child.classList.remove("--animate")
+    );
+  });
+}
 
-// Наблюдаем за секциями с классом .anim
-const animElements = document.querySelectorAll('.anim')
-animElements.forEach(animElement => {
-	observer.observe(animElement)
-})
+/* ===== ПУБЛИЧНОЕ API ===== */
+// Можно вызывать из консоли или из кода:
+//   animControl.setRepeat(true/false)
+//   animControl.setDisabled(true/false)  — глобальное отключение
+//   animControl.reset()                   — сбросить все классы
+window.animControl = {
+  setRepeat(value) {
+    CONFIG.repeat = !!value;
+    if (!CONFIG.repeat) CONFIG.removeOnExit = false;
+  },
+  setRemoveOnExit(value) {
+    CONFIG.removeOnExit = !!value;
+  },
+  setDisabled(value) {
+    CONFIG.disabled = !!value;
+    if (CONFIG.disabled) {
+      stopObserver();
+    } else {
+      startObserver();
+    }
+  },
+  reset() {
+    stopObserver();
+    startObserver();
+  },
+  config: CONFIG,
+};
+
+/* ===== ИНИЦИАЛИЗАЦИЯ ===== */
+startObserver();

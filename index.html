@@ -20,69 +20,51 @@
   </head>
   <body>
     <div class="wrapper">
-      <header id="navbar" class="header">
-        <div class="header__container">
-          <a data-goto=".wrapper" href="#" class="header__logo logo">
-            <img src="./images/logo.svg" alt="logo" />
-          </a>
-          <div class="header__menu menu menu-header">
-            <nav id="menu" class="menu-header__body menu__body">
-              <ul class="menu-header__list menu__list">
-                <li class="menu-header__item menu__item">
-                  <a
-                    data-goto=".wrapper"
-                    href="#"
-                    class="menu__link active-link"
-                    >Home</a
-                  >
-                </li>
-                <li class="menu-header__item menu__item">
-                  <a href="shop.html" class="menu__link">Shop</a>
-                </li>
-                <li class="menu-header__item menu__item">
-                  <a data-goto=".more" href="#" class="menu__link"
-                    >Plant Care</a
-                  >
-                </li>
-                <li class="menu-header__item menu__item">
-                  <a data-goto=".blog" href="#" class="menu__link">Blogs</a>
-                </li>
-              </ul>
-              <div class="header__actions-hide">
-                <a
-                  href="#"
-                  class="actions-header__item actions-header__cart icon-busket"
-                ></a>
-                <a
-                  href="#"
-                  class="button actions-header__item actions-header__login icon-logout"
-                  >Login</a
-                >
-              </div>
-            </nav>
-          </div>
-          <div class="header__actions actions-header">
-            <a
-              href="#"
-              class="actions-header__item actions-header__search icon-search"
-            ></a>
-            <a
-              href="#"
-              class="actions-header__item actions-header__cart-hide icon-busket"
-            ></a>
-            <a
-              href="#"
-              class="button actions-header__login actions-header__login-hide icon-logout"
-              >Login</a
-            >
-          </div>
-          <div class="header__button">
-            <button type="button" class="menu__icon icon-menu">
-              <span></span>
-            </button>
-          </div>
-        </div>
-      </header>
+			<header id="navbar" class="header">
+				<div class="header__container">
+					<a data-goto=".wrapper" href="#" class="header__logo logo">
+						<img src="./images/logo.svg" alt="logo" />
+					</a>
+					<div class="header__menu menu menu-header">
+						<nav id="menu" class="menu-header__body menu__body">
+							<ul class="menu-header__list menu__list">
+								<li class="menu-header__item menu__item">
+									<a data-goto=".wrapper" href="#" class="menu__link active-link">Home</a>
+								</li>
+								<li class="menu-header__item menu__item">
+									<a href="shop.html" class="menu__link">Shop</a>
+								</li>
+								<li class="menu-header__item menu__item">
+									<a data-goto=".more" href="#" class="menu__link">Plant Care</a>
+								</li>
+								<li class="menu-header__item menu__item">
+									<a data-goto=".blog" href="#" class="menu__link">Blogs</a>
+								</li>
+							</ul>
+							<div class="header__actions-hide">
+								<!-- ИСПРАВЛЕНО: добавлены классы для счетчика -->
+								<a href="cart.html" class="actions-header__item actions-header__cart icon-busket headerCartBtn">
+									<span class="cart-counter headerCartCount">0</span>
+								</a>
+								<a href="#" class="button actions-header__item actions-header__login icon-logout">Login</a>
+							</div>
+						</nav>
+					</div>
+					<div class="header__actions actions-header">
+						<a href="#" class="actions-header__item actions-header__search icon-search"></a>
+						<!-- ИСПРАВЛЕНО: добавлены классы для счетчика -->
+						<a href="cart.html" class="actions-header__item actions-header__cart-hide icon-busket headerCartBtn">
+							<span class="cart-counter headerCartCount">0</span>
+						</a>
+						<a href="#" class="button actions-header__login actions-header__login-hide icon-logout">Login</a>
+					</div>
+					<div class="header__button">
+						<button type="button" class="menu__icon icon-menu">
+							<span></span>
+						</button>
+					</div>
+				</div>
+			</header>
       <main class="main">
         <section class="hero anim">
           <div class="hero__container">
@@ -1234,39 +1216,46 @@
     </div>
 
     <!-- Мобильная нижняя навигация -->
-    <nav class="mobile-nav">
-      <div class="mobile-nav__bg"></div>
-      <!-- Фон панели -->
-      <div class="mobile-nav__hole"></div>
-      <!-- Прозрачный круг (вырез) -->
+<nav class="mobile-nav">
+  <div class="mobile-nav__bg"></div>
+  <!-- Фон панели -->
+  <div class="mobile-nav__hole"></div>
+  <!-- Прозрачный круг (вырез) -->
 
-      <div class="mobile-nav__container">
-        <a href="#" class="mobile-nav__link active" aria-label="Главная">
-          <span class="icon-home-mobile"></span>
-        </a>
-        <a href="#" class="mobile-nav__link" aria-label="Избранное">
-          <span class="icon-heart-mobile"></span>
-        </a>
+  <div class="mobile-nav__container">
+    <!-- 1. Главная -->
+    <a href="#" class="mobile-nav__link active" aria-label="Главная">
+      <span class="icon-home-mobile"></span>
+    </a>
+    
+    <!-- 2. Избранное -->
+    <a href="#" class="mobile-nav__link" aria-label="Избранное">
+      <span class="icon-heart-mobile"></span>
+    </a>
 
-        <!-- Центральная кнопка -->
-        <a
-          href="#"
-          class="mobile-nav__link mobile-nav__link--center"
-          aria-label="Корзина"
-        >
-          <span class="">
-            <img src="./images/footer/scan.svg" alt="scan" />
-          </span>
-        </a>
+    <!-- 3. Центральная кнопка (Сканер / Поиск) -->
+    <a
+      href="#"
+      class="mobile-nav__link mobile-nav__link--center"
+      aria-label="Сканер"
+    >
+      <span class="">
+        <img src="./images/footer/scan.svg" alt="scan" />
+      </span>
+    </a>
 
-        <a href="#" class="mobile-nav__link" aria-label="История">
-          <span class="icon-busket-mobile"></span>
-        </a>
-        <a href="#" class="mobile-nav__link" aria-label="Профиль">
-          <span class="icon-user-mobile"></span>
-        </a>
-      </div>
-    </nav>
+    <!-- 4. ИСТОРИЯ / КОРЗИНА (Сюда переносим счетчик) -->
+    <a href="cart.html" class="mobile-nav__link headerCartBtn" aria-label="Корзина">
+      <span class="cart-counter headerCartCount">0</span>
+      <span class="icon-busket-mobile"></span>
+    </a>
+    
+    <!-- 5. Профиль -->
+    <a href="#" class="mobile-nav__link" aria-label="Профиль">
+      <span class="icon-user-mobile"></span>
+    </a>
+  </div>
+</nav>
     <script src="js/components/burger.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
     <script src="js/components/slider_swiper.js"></script>
@@ -1279,5 +1268,6 @@
     <script src="js/components/forms.js"></script>
     <script src="js/mobile-nav-footer.js"></script>
     <script src="js/components/anim.js"></script>
+    <script src="js/cart-logic.js"></script>
   </body>
 </html>
