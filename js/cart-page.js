@@ -51,7 +51,7 @@ function renderCartPage() {
           </div>
           <div class="cart-table__info">
             <div class="cart-table__name">${item.name || 'Unknown Product'}</div>
-            <div class="cart-table__sku">SKU: 1995751877966</div>
+            <div class="cart-table__sku"><span>SKU:</span> 1995751877966</div>
           </div>
         </div>
         <div class="cart-table__price">$${price.toFixed(2)}</div>
@@ -63,9 +63,11 @@ function renderCartPage() {
         <div class="cart-table__total">$${(price * qty).toFixed(2)}</div>
         <div class="cart-table__remove">
           <button class="remove-btn" data-id="${item.id}" aria-label="Удалить">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M5 7H19M10 11V16M14 11V16M6 7L7 21H17L18 7M9 7V4H15V7" stroke="#a5a5a5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+           <svg width="18" height="20" viewBox="0 0 18 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path d="M15.4246 7.59C15.4246 15.609 16.5789 19.2338 8.81507 19.2338C1.05031 19.2338 2.2284 15.609 2.2284 7.59" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#727272" />
+						<path d="M16.9005 4.51571H0.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#727272" />
+						<path d="M12.2502 4.51571C12.2502 4.51571 12.7788 0.75 8.82451 0.75C4.87118 0.75 5.39975 4.51571 5.39975 4.51571" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#727272" />
+					</svg>
           </button>
         </div>
       </div>
