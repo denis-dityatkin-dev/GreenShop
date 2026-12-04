@@ -101,6 +101,9 @@ function renderCartPage() {
         <span>Shipping</span>
         <span>$16.00</span>
       </div>
+			<div class="cart-totals__row cart-totals__row-ship">
+        <span>View shipping charge</span>
+      </div>
       <div class="cart-totals__row cart-totals__row--total">
         <span>Total</span>
         <span>$${(totalSum + 16).toFixed(2)}</span>

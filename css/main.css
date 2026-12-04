@@ -2167,7 +2167,7 @@ body._menu-open .menu__body::before {
   display: flex;
   gap: calc(40px + 46 * (100vw - 320px) / 1120);
 }
-@media (max-width: 1024.98px) {
+@media (max-width: 64.0613rem) {
   .cart__body {
     flex-direction: column;
   }
@@ -2366,7 +2366,9 @@ body._menu-open .menu__body::before {
   font-size: 1.125rem;
   font-weight: 700;
   color: var(--text-header);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.6875rem;
+  padding-bottom: 0.6875rem;
+  border-bottom: 1px solid rgba(70, 163, 88, 0.5);
 }
 .cart-totals__coupon {
   display: flex;
@@ -2406,10 +2408,16 @@ body._menu-open .menu__body::before {
   font-size: 0.9375rem;
   color: var(--text-header);
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid #eaeaea;
+}
+.cart-totals__row-ship {
+  justify-content: end;
+  font-size: 0.75rem;
+  line-height: 1.33;
+  color: var(--green);
 }
 .cart-totals__row span:last-child {
-  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.14;
 }
 .cart-totals__row--total {
   font-size: 1.125rem;
