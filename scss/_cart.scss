@@ -278,34 +278,53 @@ $maxWidthContainer: 1230;
 		gap: 0.5rem;
 		margin-bottom: 1rem;
 
+		border: 1px solid var(--green);
+		border-radius: 0.1875rem;
+		width: 100%;
+		height: 2.5rem;
 		input {
-			flex: 1;
-			height: 2.5rem;
-			padding: 0 0.75rem;
-			border: 1px solid #eaeaea;
-			border-radius: 0.25rem;
+			width: 100%;
+			height: 100%;
+			border: none;
+			outline: none;
+			background: transparent;
+			font-family: inherit;
 			font-size: 0.875rem;
 			color: var(--text-header);
-			outline: none;
+			padding-left: .5625rem;
 
-			&:focus {
-				border-color: var(--green);
+			&::placeholder {
+				color: var(--placeholder, #a5a5a5);
+				transition: opacity 0.3s ease; /* Плавное исчезновение */
+			}
+
+			/* ВОТ ТУТ МАГИЯ: при фокусе делаем плейсхолдер прозрачным */
+			&:focus::placeholder {
+				opacity: 0;
 			}
 		}
 
 		button {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+
 			height: 2.5rem;
-			padding: 0 1rem;
-			background: var(--green);
+			width: 6.375rem;
+			background-color: var(--green);
 			color: var(--white);
-			border: none;
-			border-radius: 0.25rem;
-			font-weight: 600;
+
+			border: 1px solid var(--green);
+			border-radius: 0 0 0.1875rem 0.1875rem;
+
+			font-weight: 700;
+			font-size: 0.9375rem;
+			line-height: 1.07;
 			cursor: pointer;
-			transition: opacity 0.2s;
+			transition: opacity 0.5s;
 
 			&:hover {
-				opacity: 0.8;
+				opacity: 0.7;
 			}
 		}
 	}
@@ -314,6 +333,7 @@ $maxWidthContainer: 1230;
 		display: flex;
 		justify-content: space-between;
 		font-size: 0.9375rem;
+		line-height: 1.07;
 		color: var(--text-header);
 		padding-bottom: 0.5rem;
 		&-ship {
