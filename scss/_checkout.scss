@@ -1,0 +1,301 @@
+// Подключение шрифтов только в самом верху
+
+@import "adaptive-value";
+@import "font-icons";
+@import "burgers";
+@import "_anim";
+@import "_starReting";
+
+$maxWidth: 1440;
+$maxWidthContainer: 1230;
+
+:root {
+	--text-default: #727272;
+	--text-header: #3d3d3d;
+	--green: #46a358;
+	--white: #fff;
+	--background-catalog: #fbfbfb;
+	--color-price: #a5a5a5;
+	--color-border-pag: #e5e5e5;
+	--placeholder: #acacac;
+	--color-icon-mobile: #d9d9d9;
+	--star-bg: #c4c4c4: ;
+}
+
+/* =========================================
+   Checkout Page Styles
+   ========================================= */
+
+.checkout {
+	padding-top: 7.125rem;
+	@include adaptive-value("padding-bottom", 210, 40, 0);
+
+	&__title {
+		margin-bottom: 2.25rem;
+		font-size: 0.9375rem;
+		line-height: 1.07;
+		color: var(--text-header);
+
+		a {
+			font-weight: 700;
+			transition: color 0.5s;
+
+			&:hover {
+				color: var(--green);
+			}
+		}
+	}
+
+	&__body {
+		display: flex;
+		@include adaptive-value("gap", 79, 10, 0);
+		@media (max-width: 47.9988rem) {
+			flex-direction: column;
+		}
+	}
+
+	&__form {
+		flex: 1 1 auto;
+	}
+
+	&__sidebar {
+		flex: 0 0 25.3125rem;
+		height: fit-content;
+	}
+}
+
+/* --- Форма (Левая колонка) --- */
+.form-checkout {
+	&__title {
+		font-size: 1.0625rem;
+		font-weight: 700;
+		color: var(--text-header);
+		margin-bottom: 1.3125rem;
+	}
+
+	&__row {
+		display: flex;
+		gap: 1.375rem;
+		margin-bottom: 1.875rem;
+	}
+
+	&__group {
+		flex: 1 1 50%;
+		display: flex;
+		flex-direction: column;
+		// margin-bottom: 0.625rem;
+
+		label {
+			font-size: 0.9375rem;
+			line-height: 1.2;
+			color: var(--text-header);
+			margin-bottom: 0.625rem;
+			display: flex;
+			gap: .25rem;
+			align-items: center;
+
+			span {
+				font-size: 1.375rem;
+				color: #f03800; /* Красная звездочка */
+			}
+		}
+
+		input,
+		select,
+		textarea {
+			width: 100%;
+			padding: 12px 15px;
+			border: 1px solid #eaeaea;
+			border-radius: 3px;
+			font-size: 15px;
+			color: var(--text-header);
+			background-color: var(--white);
+			transition: border-color 0.3s;
+
+			&::placeholder {
+				color: var(--placeholder);
+			}
+
+			&:focus {
+				border-color: var(--green);
+				outline: none;
+			}
+		}
+	}
+
+	&__checkbox {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin-bottom: 25px;
+
+		input {
+			width: 18px;
+			height: 18px;
+			cursor: pointer;
+			accent-color: var(--green);
+		}
+
+		label {
+			font-size: 15px;
+			color: var(--text-header);
+			cursor: pointer;
+		}
+	}
+}
+
+/* --- Сайдбар (Правая колонка) --- */
+.sidebar-checkout {
+	&__title {
+		font-size: 17px;
+		font-weight: 700;
+		color: var(--text-header);
+		margin-bottom: 20px;
+	}
+
+	&__products {
+		border-bottom: 1px solid #eaeaea;
+		padding-bottom: 15px;
+		margin-bottom: 15px;
+		max-height: 300px;
+		overflow-y: auto;
+
+		/* Стилизация скроллбара (опционально) */
+		&::-webkit-scrollbar {
+			width: 4px;
+		}
+		&::-webkit-scrollbar-thumb {
+			background-color: var(--green);
+			border-radius: 2px;
+		}
+	}
+
+	&__coupon {
+		font-size: 14px;
+		color: var(--text-default);
+		margin-bottom: 20px;
+		text-align: right;
+
+		a {
+			color: var(--green);
+			text-decoration: underline;
+		}
+	}
+
+	&__totals {
+		margin-bottom: 25px;
+	}
+
+	&__row {
+		display: flex;
+		justify-content: space-between;
+		font-size: 15px;
+		color: var(--text-default);
+		margin-bottom: 10px;
+
+		&--total {
+			font-size: 18px;
+			font-weight: 700;
+			color: var(--green);
+			margin-top: 15px;
+			padding-top: 15px;
+			border-top: 1px solid #eaeaea;
+		}
+	}
+
+	&__subtitle {
+		font-size: 15px;
+		font-weight: 700;
+		color: var(--text-header);
+		margin-bottom: 15px;
+	}
+
+	&__button {
+		width: 100%;
+		margin-top: 20px;
+		padding: 15px;
+		font-size: 16px;
+	}
+}
+
+/* --- Товар в сайдбаре --- */
+.sidebar-product {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+	margin-bottom: 15px;
+	background-color: var(--background-catalog);
+	&__image {
+		width: 60px;
+		height: 60px;
+		mix-blend-mode: multiply;
+		border-radius: 5px;
+		padding: 5px;
+		flex-shrink: 0;
+
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: contain;
+		}
+	}
+
+	&__info {
+		flex: 1 1 auto;
+	}
+
+	&__name {
+		font-size: 15px;
+		font-weight: 500;
+		color: var(--text-header);
+		margin-bottom: 5px;
+	}
+
+	&__meta {
+		font-size: 13px;
+		color: var(--text-default);
+	}
+
+	&__price {
+		font-size: 15px;
+		font-weight: 700;
+		color: var(--text-header);
+	}
+}
+
+/* --- Методы оплаты --- */
+.payment-method {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 12px;
+	cursor: pointer;
+	padding: 10px;
+	border: 1px solid #eaeaea;
+	border-radius: 3px;
+	background: var(--white);
+	transition: border-color 0.3s;
+
+	&:hover {
+		border-color: var(--green);
+	}
+
+	input {
+		accent-color: var(--green);
+		width: 16px;
+		height: 16px;
+		cursor: pointer;
+	}
+
+	&__icon {
+		img {
+			height: 20px;
+			display: block;
+		}
+	}
+
+	&__text {
+		font-size: 14px;
+		color: var(--text-header);
+	}
+}

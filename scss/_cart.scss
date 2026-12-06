@@ -291,7 +291,7 @@ $maxWidthContainer: 1230;
 			font-family: inherit;
 			font-size: 0.875rem;
 			color: var(--text-header);
-			padding-left: .5625rem;
+			padding-left: 0.5625rem;
 
 			&::placeholder {
 				color: var(--placeholder, #a5a5a5);
@@ -342,30 +342,37 @@ $maxWidthContainer: 1230;
 			line-height: 1.33;
 			color: var(--green);
 		}
+		&-bold {
+			font-weight: 500;
+			font-size: 1.125rem;
+		}
 		span:last-child {
-			font-size: 0.875rem;
 			line-height: 1.14;
 		}
 
 		&--total {
 			font-size: 1.125rem;
 			font-weight: 700;
-			color: var(--green);
-			border-bottom: none;
-			padding-top: 0.5rem;
-			padding-bottom: 1rem;
+			font-size: 1rem;
+			color: var(--text-header);
+			padding-top: 0.875rem;
+			padding-bottom: 0.875rem;
+			span:last-child {
+				font-size: 1.125rem;
+				color: var(--green);
+			}
 		}
 	}
 
 	&__checkout {
 		width: 100%;
-		height: 3rem;
+		height: 2.5rem;
 		background: var(--green);
 		color: var(--white);
 		border: none;
-		border-radius: 0.375rem;
+		border-radius: 0.1875rem;
 		font-weight: 700;
-		font-size: 1rem;
+		font-size: 0.9375rem;
 		text-transform: uppercase;
 		cursor: pointer;
 		transition: opacity 0.2s;
@@ -382,7 +389,8 @@ $maxWidthContainer: 1230;
 	&__continue {
 		display: block;
 		text-align: center;
-		font-size: 0.875rem;
+		font-size: 0.9375rem;
+		line-height: 1.07;
 		color: var(--green);
 		margin-top: 0.5rem;
 		text-decoration: none;
@@ -396,4 +404,7 @@ $maxWidthContainer: 1230;
 	position: relative;
 }
 .releted__title {
+	font-weight: 700;
+font-size: 1.0625rem;
+color: var(--green);
 }

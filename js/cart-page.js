@@ -91,7 +91,7 @@ function renderCartPage() {
 
       <div class="cart-totals__row">
         <span>Subtotal</span>
-        <span>$${totalSum.toFixed(2)}</span>
+        <span class="cart-totals__row-bold">$${totalSum.toFixed(2)}</span>
       </div>
       <div class="cart-totals__row">
         <span>Coupon Discount</span>
@@ -99,7 +99,7 @@ function renderCartPage() {
       </div>
       <div class="cart-totals__row">
         <span>Shipping</span>
-        <span>$16.00</span>
+        <span class="cart-totals__row-bold">$16.00</span>
       </div>
 			<div class="cart-totals__row cart-totals__row-ship">
         <span>View shipping charge</span>
@@ -109,7 +109,7 @@ function renderCartPage() {
         <span>$${(totalSum + 16).toFixed(2)}</span>
       </div>
       
-      <a href="#" class="button cart-totals__checkout">Proceed To Checkout</a>
+      <a href="checkout.html" class="button cart-totals__checkout">Proceed To Checkout</a>
       <a href="shop.html" class="cart-totals__continue">Continue Shopping</a>
     </div>
   `;

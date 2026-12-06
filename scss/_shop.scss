@@ -777,7 +777,6 @@ body.modal-open {
         justify-content: center;
         gap: 0.625rem; // Расстояние между точками
         margin-top: 1.25rem; // Отступ от карточек
-        
         // Сбрасываем стандартные стили Swiper для точек
         &.swiper-pagination-bullets {
             bottom: 0; // Прижимаем к низу

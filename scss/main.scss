@@ -4,7 +4,8 @@
 @import "font-icons"; // Импорт локального scss (без расширения)
 @import "burgers"; // Импорт локального scss
 @import "shop"; // Импорт локального scss
-@import "cart"; // Импорт локального scss
+@import "_cart"; // Импорт локального scss
+@import "_checkout"; // Импорт локального scss
 @import "_anim";
 @import "_starReting";
 
