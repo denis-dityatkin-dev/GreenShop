@@ -126,14 +126,15 @@
                       <label for="country"
                         >Country / Region <span>*</span></label
                       >
-                      <select id="country" name="country" required>
-                        <option value="" disabled selected>
-                          Select a country / region
-                        </option>
-                        <option value="USA">United States</option>
-                        <option value="UK">United Kingdom</option>
-                        <option value="Canada">Canada</option>
-                      </select>
+											<div class="select-wrapper">
+											<select id="country" name="country" required>
+													<option value="" disabled selected>Select a country / region</option>
+													<option value="USA">United States</option>
+													<option value="UK">United Kingdom</option>
+													<option value="Canada">Canada</option>
+													<option value="Ukraine">Ukraine</option>
+											</select>
+										</div>
                     </div>
                     <div class="form-checkout__group">
                       <label for="town">Town / City <span>*</span></label>
@@ -153,23 +154,28 @@
                       />
                     </div>
                     <div class="form-checkout__group">
-                      <label for="apartment"
-                        >Appartment, suite, unit, etc. (optional)</label
+                      <label for="apartment" class="form-checkout__group-padding"
+                        ></label
                       >
-                      <input type="text" id="apartment" name="apartment" />
+                      <input type="text" id="apartment" name="apartment"  placeholder="Appartment, suite, unit, etc. (optional)"/>
                     </div>
                   </div>
 
                   <div class="form-checkout__row">
-                    <div class="form-checkout__group">
-                      <label for="state">State <span>*</span></label>
-                      <input type="text" id="state" name="state" required />
-                    </div>
-                    <div class="form-checkout__group">
-                      <label for="zip">Zip <span>*</span></label>
-                      <input type="text" id="zip" name="zip" required />
-                    </div>
-                  </div>
+										<!-- Поле State (Штат) -->
+										<div class="form-checkout__group" id="state-container"> <!-- ДОБАВЛЕН ID -->
+												<label for="state">State <span>*</span></label>
+												<div class="select-wrapper">
+														<select id="state" name="state" required>
+																<option value="" disabled selected>Select a state</option>
+														</select>
+												</div>
+										</div>
+										<div class="form-checkout__group">
+												<label for="zip">Zip <span>*</span></label>
+												<input type="text" id="zip" name="zip" required />
+										</div>
+								</div>
 
                   <div class="form-checkout__row">
                     <div class="form-checkout__group">
@@ -178,7 +184,17 @@
                     </div>
                     <div class="form-checkout__group">
                       <label for="phone">Phone Number <span>*</span></label>
-                      <input type="tel" id="phone" name="phone" required />
+											 <div class="phone-input-wrapper" style="display: flex; gap: 10px;">
+												<div class="select-wrapper" style="width: 90px; flex-shrink: 0;">
+														<select name="phone-code" style="padding-right: 30px;">
+																<option value="+840">+840</option>
+																<option value="+826">+826</option>
+																<option value="+124">+124</option>
+																<option value="+380" selected>+380</option>
+														</select>
+												</div>
+												<input type="tel" id="phone" name="phone" required style="flex-grow: 1;" />
+										</div>
                     </div>
                   </div>
 
@@ -246,14 +262,7 @@
                       />
                       <span class="payment-method__checkmark"></span>
                       <span class="payment-method__icon"
-                        ><img src="./images/payment/paypal.svg" alt="PayPal"
-                      /></span>
-                    </label>
-                    <label class="payment-method">
-                      <input type="radio" name="payment" value="visa" />
-                      <span class="payment-method__checkmark"></span>
-                      <span class="payment-method__icon"
-                        ><img src="./images/payment/visa.svg" alt="Visa"
+                        ><img src="./images/footer/accept.png" alt="PayPal"
                       /></span>
                     </label>
                     <label class="payment-method">
@@ -576,5 +585,7 @@
     <!-- Подключаем файл с рендером корзины -->
     <script src="js/cart-page.js"></script>
     <script src="js/checkout-page.js"></script>
+    <script src="js/select-checkout.js"></script>
+    <script src="js/state.js"></script>
   </body>
 </html>

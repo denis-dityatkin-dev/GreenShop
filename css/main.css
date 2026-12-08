@@ -3154,10 +3154,24 @@ body._menu-open .menu__body::before {
   gap: 1.375rem;
   margin-bottom: 1.875rem;
 }
+@media (max-width: 61.9988rem) {
+  .form-checkout__row {
+    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 1.875rem;
+  }
+  .form-checkout__row .form-checkout__group {
+    flex: 1 1 100%;
+  }
+}
 .form-checkout__group {
   flex: 1 1 50%;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+}
+.form-checkout__group-padding {
+  padding-top: 0.5rem;
 }
 .form-checkout__group label {
   font-size: 0.9375rem;
@@ -3176,21 +3190,23 @@ body._menu-open .menu__body::before {
 .form-checkout__group select,
 .form-checkout__group textarea {
   width: 100%;
-  padding: 12px 15px;
+  padding: 0.75rem 0.8125rem;
   border: 1px solid #eaeaea;
-  border-radius: 3px;
-  font-size: 15px;
+  border-radius: 0.1875rem;
+  font-size: 0.875rem;
   color: var(--text-header);
   background-color: var(--white);
   transition: border-color 0.3s;
 }
 .form-checkout__group input::-moz-placeholder, .form-checkout__group select::-moz-placeholder, .form-checkout__group textarea::-moz-placeholder {
-  color: var(--placeholder);
+  font-size: 14px;
+  color: var(--color-price);
 }
 .form-checkout__group input::placeholder,
 .form-checkout__group select::placeholder,
 .form-checkout__group textarea::placeholder {
-  color: var(--placeholder);
+  font-size: 14px;
+  color: var(--color-price);
 }
 .form-checkout__group input:focus,
 .form-checkout__group select:focus,
@@ -3201,19 +3217,127 @@ body._menu-open .menu__body::before {
 .form-checkout__checkbox {
   display: flex;
   align-items: center;
-  gap: 10px;
   margin-bottom: 25px;
+  position: relative;
+  /* 1. Прячем стандартный чекбокс, но оставляем его рабочим */
 }
 .form-checkout__checkbox input {
-  width: 18px;
-  height: 18px;
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
   cursor: pointer;
-  accent-color: var(--green);
+  z-index: -1; /* Убираем его за пределы видимости */
+}
+.form-checkout__checkbox {
+  /* 2. Стилизуем label как контейнер для кастомного круга и текста */
 }
 .form-checkout__checkbox label {
   font-size: 15px;
+  font-weight: 500;
   color: var(--text-header);
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Отступ между кругом и текстом */
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none; /* Запрещаем выделение текста при клике */
+  line-height: 1.2;
+  /* 3. Рисуем сам круг вместо квадрата */
+}
+.form-checkout__checkbox label::before {
+  content: "";
+  display: inline-block;
+  width: 0.9375rem;
+  height: 0.9375rem;
+  border: 0.0625rem solid var(--green); /* Зеленая рамка */
+  border-radius: 50%; /* Делаем круг */
+  background-color: var(--white);
+  transition: all 0.3s ease;
+  flex-shrink: 0; /* Чтобы круг не сжимался, если текст длинный */
+}
+.form-checkout__checkbox {
+  /* 4. Стили при выборе (checked) — появляется зеленая точка */
+}
+.form-checkout__checkbox input:checked + label::before {
+  background-image: radial-gradient(circle, var(--green) 45%, transparent 50%);
+}
+.form-checkout__checkbox {
+  /* 5. Эффект при наведении (ховере) на весь блок */
+}
+.form-checkout__checkbox:hover label::before {
+  border-color: #3a8c48; /* Немного темнее зеленый */
+}
+
+/* =========================================
+   Нативный селект с кастомной стрелкой
+   ========================================= */
+.select-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  /* Сама стрелка (две половинки) */
+}
+.select-wrapper::before, .select-wrapper::after {
+  content: "";
+  position: absolute;
+  right: 1rem; /* Отступ стрелки от правого края */
+  top: 50%;
+  background-color: var(--text-default); /* Цвет не меняется */
+  height: 0.125rem;
+  width: 8px;
+  /* Анимируем только трансформацию (поворот) */
+  transition: transform 0.5s ease;
+  pointer-events: none; /* Чтобы клик проходил сквозь стрелку в select */
+  z-index: 1;
+}
+.select-wrapper {
+  /* Исходное положение стрелки (закрыто) — смотрит вниз */
+}
+.select-wrapper::before {
+  transform: translateY(-50%) rotate(40deg) translateX(-50%);
+}
+.select-wrapper::after {
+  transform: translateY(-50%) rotate(-40deg) translateX(50%);
+}
+.select-wrapper {
+  /* Открытое состояние (класс _is-open добавляется через JS) — смотрит вверх */
+}
+.select-wrapper._is-open::before {
+  transform: translateY(-50%) rotate(-40deg) translateX(-50%);
+}
+.select-wrapper._is-open::after {
+  transform: translateY(-50%) rotate(40deg) translateX(50%);
+}
+
+/* Сам селект */
+.select-wrapper select {
+  width: 100%;
+  padding: 0.75rem 2.5rem 0.75rem 0.8125rem; /* Справа 2.5rem, чтобы текст не наезжал на стрелку */
+  border: 1px solid #eaeaea;
+  border-radius: 0.1875rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: var(--text-default);
+  background-color: var(--white);
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+  transition: border-color 0.3s;
+  line-height: 1.2;
+}
+.select-wrapper select:focus {
+  border-color: var(--green);
+  outline: none;
+}
+.select-wrapper select {
+  /* Прячем стандартную стрелку в IE/Edge */
+}
+.select-wrapper select::-ms-expand {
+  display: none;
 }
 
 /* --- Сайдбар (Правая колонка) --- */
@@ -3349,6 +3473,11 @@ body._menu-open .menu__body::before {
 .payment-method__text {
   font-size: 14px;
   color: var(--text-header);
+}
+
+/* Когда контейнер state скрыт, Zip растягивается на 100% */
+#state-container[style*="display: none"] + .form-checkout__group {
+  flex: 1 1 100%;
 }
 
 /* ================ Базовые keyframes ================== */
