@@ -134,143 +134,162 @@ $maxWidthContainer: 1230;
 				outline: none;
 			}
 		}
-
 	}
 
 	&__checkbox {
-    display: flex;
-    align-items: center;
-    margin-bottom: 25px;
-    position: relative;
+		display: flex;
+		align-items: center;
+		margin-bottom: 25px;
+		position: relative;
 
-    /* 1. Прячем стандартный чекбокс, но оставляем его рабочим */
-    input {
-        position: absolute;
-        opacity: 0;
-        width: 0;
-        height: 0;
-        cursor: pointer;
-        z-index: -1; /* Убираем его за пределы видимости */
-    }
+		/* 1. Прячем стандартный чекбокс, но оставляем его рабочим */
+		input {
+			position: absolute;
+			opacity: 0;
+			width: 0;
+			height: 0;
+			cursor: pointer;
+			z-index: -1; /* Убираем его за пределы видимости */
+		}
 
-    /* 2. Стилизуем label как контейнер для кастомного круга и текста */
-    label {
-        font-size: 15px;
-        font-weight: 500;
-        color: var(--text-header);
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        gap: 10px; /* Отступ между кругом и текстом */
-        user-select: none; /* Запрещаем выделение текста при клике */
-        line-height: 1.2;
+		/* 2. Стилизуем label как контейнер для кастомного круга и текста */
+		label {
+			font-size: 15px;
+			font-weight: 500;
+			color: var(--text-header);
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+			gap: 10px; /* Отступ между кругом и текстом */
+			user-select: none; /* Запрещаем выделение текста при клике */
+			line-height: 1.2;
 
-        /* 3. Рисуем сам круг вместо квадрата */
-        &::before {
-            content: "";
-            display: inline-block;
-            width: 0.9375rem;
-            height: 0.9375rem;
-            border: 0.0625rem solid var(--green); /* Зеленая рамка */
-            border-radius: 50%; /* Делаем круг */
-            background-color: var(--white);
-            transition: all 0.3s ease;
-            flex-shrink: 0; /* Чтобы круг не сжимался, если текст длинный */
-        }
-    }
+			/* 3. Рисуем сам круг вместо квадрата */
+			&::before {
+				content: "";
+				display: inline-block;
+				width: 0.9375rem;
+				height: 0.9375rem;
+				border: 0.0625rem solid var(--green); /* Зеленая рамка */
+				border-radius: 50%; /* Делаем круг */
+				background-color: var(--white);
+				transition: all 0.3s ease;
+				flex-shrink: 0; /* Чтобы круг не сжимался, если текст длинный */
+			}
+		}
 
-    /* 4. Стили при выборе (checked) — появляется зеленая точка */
-    input:checked + label::before {
-        background-image: radial-gradient(circle, var(--green) 45%, transparent 50%);
-    }
+		/* 4. Стили при выборе (checked) — появляется зеленая точка */
+		input:checked + label::before {
+			background-image: radial-gradient(circle, var(--green) 45%, transparent 50%);
+		}
 
-    /* 5. Эффект при наведении (ховере) на весь блок */
-    &:hover label::before {
-        border-color: #3a8c48; /* Немного темнее зеленый */
-    }
-}
+		/* 5. Эффект при наведении (ховере) на весь блок */
+		&:hover label::before {
+			border-color: #3a8c48; /* Немного темнее зеленый */
+		}
+	}
 }
 /* =========================================
    Нативный селект с кастомной стрелкой
    ========================================= */
 
 .select-wrapper {
-    position: relative;
-    width: 100%;
-    display: flex;
-    align-items: center;
+	position: relative;
+	width: 100%;
+	display: flex;
+	align-items: center;
 
-    /* Сама стрелка (две половинки) */
-    &::before,
-    &::after {
-        content: "";
-        position: absolute;
-        right: 1rem; /* Отступ стрелки от правого края */
-        top: 50%;
-        background-color:var(--text-default); /* Цвет не меняется */
-        height: 0.125rem;
-        width: 8px;
-        /* Анимируем только трансформацию (поворот) */
-        transition: transform 0.5s ease;
-        pointer-events: none; /* Чтобы клик проходил сквозь стрелку в select */
-        z-index: 1;
-    }
+	/* Сама стрелка (две половинки) */
+	&::before,
+	&::after {
+		content: "";
+		position: absolute;
+		right: 1rem; /* Отступ стрелки от правого края */
+		top: 50%;
+		background-color: var(--text-default); /* Цвет не меняется */
+		height: 0.125rem;
+		width: 8px;
+		/* Анимируем только трансформацию (поворот) */
+		transition: transform 0.5s ease;
+		pointer-events: none; /* Чтобы клик проходил сквозь стрелку в select */
+		z-index: 1;
+	}
 
-    /* Исходное положение стрелки (закрыто) — смотрит вниз */
-    &::before {
-        transform: translateY(-50%) rotate(40deg) translateX(-50%);
-    }
-    &::after {
-        transform: translateY(-50%) rotate(-40deg) translateX(50%);
-    }
+	/* Исходное положение стрелки (закрыто) — смотрит вниз */
+	&::before {
+		transform: translateY(-50%) rotate(40deg) translateX(-50%);
+	}
+	&::after {
+		transform: translateY(-50%) rotate(-40deg) translateX(50%);
+	}
 
-    /* Открытое состояние (класс _is-open добавляется через JS) — смотрит вверх */
-    &._is-open {
-        &::before {
-            transform: translateY(-50%) rotate(-40deg) translateX(-50%);
-        }
-        &::after {
-            transform: translateY(-50%) rotate(40deg) translateX(50%);
-        }
-    }
+	/* Открытое состояние (класс _is-open добавляется через JS) — смотрит вверх */
+	&._is-open {
+		&::before {
+			transform: translateY(-50%) rotate(-40deg) translateX(-50%);
+		}
+		&::after {
+			transform: translateY(-50%) rotate(40deg) translateX(50%);
+		}
+	}
 }
 
 /* Сам селект */
 .select-wrapper select {
-    width: 100%;
-    padding: 0.75rem 2.5rem 0.75rem 0.8125rem; /* Справа 2.5rem, чтобы текст не наезжал на стрелку */
-    border: 1px solid #eaeaea;
-    border-radius: 0.1875rem;
-    font-family: inherit;
-    font-size: 0.875rem;
-    color: var(--text-default);
-    background-color: var(--white);
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    cursor: pointer;
-    transition: border-color 0.3s;
-    line-height: 1.2;
+	width: 100%;
+	padding: 0.75rem 2.5rem 0.75rem 0.8125rem; /* Справа 2.5rem, чтобы текст не наезжал на стрелку */
+	border: 1px solid #eaeaea;
+	border-radius: 0.1875rem;
+	font-family: inherit;
+	font-size: 0.875rem;
+	color: var(--text-default);
+	background-color: var(--white);
+	appearance: none;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	cursor: pointer;
+	transition: border-color 0.3s;
+	line-height: 1.2;
 
-    &:focus {
-        border-color: var(--green);
-        outline: none;
-    }
+	&:focus {
+		border-color: var(--green);
+		outline: none;
+	}
 
-    /* Прячем стандартную стрелку в IE/Edge */
-    &::-ms-expand {
-        display: none;
-    }
+	/* Прячем стандартную стрелку в IE/Edge */
+	&::-ms-expand {
+		display: none;
+	}
 }
 /* --- Сайдбар (Правая колонка) --- */
 .sidebar-checkout {
+	&__header {
+		display: flex;
+		flex-direction: column;
+		gap: 1.3125rem;
+		&:not(:last-child) {
+			margin-bottom: 0.6875rem;
+		}
+	}
 	&__title {
-		font-size: 17px;
+		font-size: 1.0625rem;
 		font-weight: 700;
 		color: var(--text-header);
-		margin-bottom: 20px;
 	}
 
+	&__body {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 1.25rem;
+		padding-bottom: .6875rem;
+		border-bottom: 1px solid #eaeaea;
+	}
+
+	&__name {
+		font-weight: 500;
+		color: var(--text-header);
+	}
 	&__products {
 		border-bottom: 1px solid #eaeaea;
 		padding-bottom: 15px;
@@ -341,6 +360,7 @@ $maxWidthContainer: 1230;
 	display: flex;
 	align-items: center;
 	gap: 15px;
+	padding-right: 16px;
 	margin-bottom: 15px;
 	background-color: var(--background-catalog);
 	&__image {
@@ -419,5 +439,5 @@ $maxWidthContainer: 1230;
 }
 /* Когда контейнер state скрыт, Zip растягивается на 100% */
 #state-container[style*="display: none"] + .form-checkout__group {
-    flex: 1 1 100%;
+	flex: 1 1 100%;
 }

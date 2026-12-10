@@ -3341,11 +3341,30 @@ body._menu-open .menu__body::before {
 }
 
 /* --- Сайдбар (Правая колонка) --- */
+.sidebar-checkout__header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3125rem;
+}
+.sidebar-checkout__header:not(:last-child) {
+  margin-bottom: 0.6875rem;
+}
 .sidebar-checkout__title {
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 700;
   color: var(--text-header);
-  margin-bottom: 20px;
+}
+.sidebar-checkout__body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  padding-bottom: 0.6875rem;
+  border-bottom: 1px solid #eaeaea;
+}
+.sidebar-checkout__name {
+  font-weight: 500;
+  color: var(--text-header);
 }
 .sidebar-checkout__products {
   border-bottom: 1px solid #eaeaea;
@@ -3408,6 +3427,7 @@ body._menu-open .menu__body::before {
   display: flex;
   align-items: center;
   gap: 15px;
+  padding-right: 16px;
   margin-bottom: 15px;
   background-color: var(--background-catalog);
 }
