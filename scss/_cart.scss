@@ -341,6 +341,9 @@ $maxWidthContainer: 1230;
 			font-size: 0.75rem;
 			line-height: 1.33;
 			color: var(--green);
+			&:hover{
+				text-decoration: underline;
+			}
 		}
 		&-bold {
 			font-weight: 500;
@@ -407,4 +410,19 @@ $maxWidthContainer: 1230;
 	font-weight: 700;
 font-size: 1.0625rem;
 color: var(--green);
+}
+.cart-empty{
+	p{
+font-size: 1.5rem;
+font-weight: 700;
+	}
+	a{
+padding: 15px;
+display: flex;
+justify-content: center;
+align-items: center;
+
+border: 1px solid transparent;
+color: var(--white);
+}
 }

@@ -282,7 +282,7 @@ $maxWidthContainer: 1230;
 		justify-content: space-between;
 		align-items: center;
 		gap: 1.25rem;
-		padding-bottom: .6875rem;
+		padding-bottom: 0.6875rem;
 		border-bottom: 1px solid #eaeaea;
 	}
 
@@ -291,9 +291,8 @@ $maxWidthContainer: 1230;
 		color: var(--text-header);
 	}
 	&__products {
-		border-bottom: 1px solid #eaeaea;
-		padding-bottom: 15px;
-		margin-bottom: 15px;
+		// border-bottom: 1px solid #eaeaea;
+		margin-bottom: 17px;
 		max-height: 300px;
 		overflow-y: auto;
 
@@ -309,49 +308,97 @@ $maxWidthContainer: 1230;
 
 	&__coupon {
 		font-size: 14px;
-		color: var(--text-default);
-		margin-bottom: 20px;
+		line-height: 1.14;
+		color: var(--text-header);
+		margin-bottom: 1.1875rem;
 		text-align: right;
 
 		a {
+			font-weight: 500;
 			color: var(--green);
-			text-decoration: underline;
+			&:hover {
+				text-decoration: underline;
+			}
 		}
 	}
 
 	&__totals {
-		margin-bottom: 25px;
+		@include adaptive-value("margin-bottom", 47, 20, 0);
 	}
 
 	&__row {
 		display: flex;
 		justify-content: space-between;
-		font-size: 15px;
-		color: var(--text-default);
-		margin-bottom: 10px;
+		font-size: 0.9375rem;
+		line-height: 1.07;
+		color: var(--text-header);
+		&:not(:last-child) {
+			margin-bottom: 0.9375rem;
+		}
+
+		&-price {
+			font-size: 1.125rem;
+			font-weight: 500;
+		}
+		&-ship {
+			font-size: 0.75rem;
+			line-height: 1.33;
+			color: var(--green);
+			text-align: right;
+			margin-top: -0.3125rem;
+			padding-bottom: 2px;
+			a {
+				&:hover {
+					text-decoration: underline;
+				}
+			}
+		}
 
 		&--total {
-			font-size: 18px;
 			font-weight: 700;
-			color: var(--green);
-			margin-top: 15px;
-			padding-top: 15px;
-			border-top: 1px solid #eaeaea;
+			color: var(--text-header);
+			margin-top: 1rem;
+			padding-top: 1rem;
+			border-top: 0.0625rem solid #eaeaea;
+			&-price {
+				font-weight: 700;
+				font-size: 1.125rem;
+				color: var(--green);
+			}
 		}
 	}
-
+	&__totals,
+	&__payment {
+		@media (min-width: 47.9988rem) {
+			@include adaptive-value("padding-left", 56, 0, 0);
+		}
+	}
+	&__payment {
+		@include adaptive-value("margin-bottom", 49, 20, 0);
+	}
 	&__subtitle {
-		font-size: 15px;
+		font-size: 1.0625rem;
 		font-weight: 700;
 		color: var(--text-header);
-		margin-bottom: 15px;
+		@include adaptive-value("margin-bottom", 30, 15, 0);
 	}
 
 	&__button {
-		width: 100%;
+		box-sizing: border-box;
 		margin-top: 20px;
 		padding: 15px;
-		font-size: 16px;
+
+		font-size: 0.9375rem;
+		font-weight: 700;
+		color: var(--white);
+		border: 0.0625rem solid transparent;
+		@media (min-width: 47.9988rem) {
+			width: calc(100% - 56px);
+			margin-left: 56px;
+		}
+		@media (max-width: 47.9988rem) {
+			width: 100%;
+		}
 	}
 }
 
@@ -359,13 +406,13 @@ $maxWidthContainer: 1230;
 .sidebar-product {
 	display: flex;
 	align-items: center;
-	gap: 15px;
-	padding-right: 16px;
-	margin-bottom: 15px;
+	gap: 0.625rem;
+	padding-right: 1rem;
+	margin-bottom: 0.625rem;
 	background-color: var(--background-catalog);
 	&__image {
-		width: 60px;
-		height: 60px;
+		width: 3.75rem;
+		height: 3.75rem;
 		mix-blend-mode: multiply;
 		border-radius: 5px;
 		padding: 5px;
@@ -380,49 +427,109 @@ $maxWidthContainer: 1230;
 
 	&__info {
 		flex: 1 1 auto;
+		display: flex;
+		align-items: center;
+		gap: 0.625rem;
 	}
-
+	&__body {
+		flex-grow: 1;
+	}
 	&__name {
-		font-size: 15px;
 		font-weight: 500;
 		color: var(--text-header);
-		margin-bottom: 5px;
+		margin-bottom: 0.375rem;
 	}
-
+	&__sku {
+		font-size: 0.875rem;
+		line-height: 1.14;
+		span {
+			color: #a5a5a5;
+		}
+	}
 	&__meta {
-		font-size: 13px;
-		color: var(--text-default);
+		font-size: 0.875rem;
+		line-height: 1.14;
+		@include adaptive-value("padding-right", 30, 0, 0);
 	}
 
 	&__price {
-		font-size: 15px;
 		font-weight: 700;
-		color: var(--text-header);
+		color: var(--green);
+		@include adaptive-value("font-size", 18, 16, 0);
 	}
 }
 
-/* --- Методы оплаты --- */
 .payment-method {
 	display: flex;
 	align-items: center;
 	gap: 10px;
-	margin-bottom: 12px;
 	cursor: pointer;
-	padding: 10px;
+	padding: 0.625rem;
 	border: 1px solid #eaeaea;
-	border-radius: 3px;
-	background: var(--white);
+	border-radius: 0.1875rem;
+	background-color: var(--white);
 	transition: border-color 0.3s;
+	position: relative; // Важно для позиционирования кастомного круга
+
+	&:not(:last-child) {
+		margin-bottom: 0.9375rem;
+	}
 
 	&:hover {
 		border-color: var(--green);
 	}
 
-	input {
-		accent-color: var(--green);
-		width: 16px;
-		height: 16px;
+	/* 1. Прячем стандартный инпут */
+	input[type="radio"] {
+		position: absolute;
+		opacity: 0;
+		width: 0;
+		height: 0;
 		cursor: pointer;
+	}
+
+	/* 2. Стилизуем кастомный кружок */
+	&__checkmark {
+		display: inline-block;
+		width: 16px; // Размер круга
+		height: 16px; // Размер круга
+		border-radius: 50%; // Делаем круг
+		border: 1.2px solid var(--green); // Толщина линии 1.2px, цвет серый по умолчанию
+		background-color: transparent;
+		transition:
+			border-color 0.3s,
+			background-color 0.3s;
+		flex-shrink: 0; // Чтобы не сжимался
+		position: relative; // Для центрирования внутренней точки
+
+		/* Внутренняя точка (появляется при выборе) */
+		&::after {
+			content: "";
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%) scale(0); // Изначально точка скрыта
+			width: 10px; // Размер зеленой точки
+			height: 10px; // Размер зеленой точки
+			border-radius: 50%;
+			background-color: var(--green); // Зеленый цвет
+			transition: transform 0.2s ease; // Анимация появления
+		}
+	}
+
+	/* 3. Состояние при выборе (checked) */
+	input[type="radio"]:checked + &__checkmark {
+		border-color: var(--green); // Рамка становится зеленой
+
+		/* Показываем внутреннюю точку */
+		&::after {
+			transform: translate(-50%, -50%) scale(1);
+		}
+	}
+
+	/* 4. Состояние при наведении на label */
+	&:hover &__checkmark {
+		border-color: var(--green); // При наведении рамка зеленеет
 	}
 
 	&__icon {
@@ -440,4 +547,260 @@ $maxWidthContainer: 1230;
 /* Когда контейнер state скрыт, Zip растягивается на 100% */
 #state-container[style*="display: none"] + .form-checkout__group {
 	flex: 1 1 100%;
+}
+/* =========================================
+   Модальное окно подтверждения заказа
+   ========================================= */
+.modal-order {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 1000;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	opacity: 0;
+	visibility: hidden;
+	transition:
+		opacity 0.3s ease,
+		visibility 0.3s ease;
+
+	&._is-open {
+		opacity: 1;
+		visibility: visible;
+	}
+
+	&__overlay {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background-color: rgba(0, 0, 0, 0.5);
+	}
+
+	&__body {
+		position: relative;
+		background-color: var(--white);
+		width: 100%;
+		max-width: 578px; // Ширина окна
+		max-height: 90vh;
+		overflow-y: auto;
+		padding: 2.5rem 2rem;
+		border-radius: 0.5rem;
+		z-index: 1;
+		text-align: center;
+		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+	}
+
+	&__close {
+		position: absolute;
+		top: 10px;
+		right: 10px;
+		font-size: 1.5rem;
+		line-height: 1;
+		color: var(--green);
+		background: none;
+		border: none;
+		cursor: pointer;
+		transition: color 0.3s;
+		&:hover {
+			color: var(--text-header);
+		}
+	}
+
+	&__header {
+		padding: 1.8125rem;
+		padding-bottom: 0.9375rem;
+		background-color: rgba(70, 163, 88, 0.06);
+		margin-inline: -2rem;
+		margin-top: -2.5rem;
+		border-bottom: 1px solid rgba(70, 163, 88, 0.2);
+	}
+
+	&__icon {
+		margin-bottom: 1rem;
+		// Если у вас есть иконка конверта в SVG, используйте её тут
+		img {
+			width: 60px;
+			height: auto;
+		}
+	}
+
+	&__title {
+	}
+
+	&__info {
+		display: flex;
+		justify-content: space-between;
+		gap: 0.9375rem;
+		padding: 0.9375rem 0;
+		border-bottom: 0.0625rem solid rgba(70, 163, 88, 0.2);
+		margin-bottom: 1.125rem;
+		text-align: left;
+
+		// ДОБАВЛЯЕМ ЭТИ СТРОКИ, ЧТОБЫ РАСТЯНУТЬ ЛИНИЮ НА ВСЮ ШИРИНУ:
+		margin-left: -2rem; // Компенсируем padding-left родителя (2rem)
+		margin-right: -2rem; // Компенсируем padding-right родителя (2rem)
+		padding-left: 2rem; // Возвращаем отступ для контента внутри
+		padding-right: 2rem; // Возвращаем отступ для контента внутри
+		@media (max-width: 530.9808px) {
+			flex-wrap: wrap;
+		}
+	}
+
+	&__info-item {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		flex: 1 1 auto; // Разрешаем элементам растягиваться
+		min-width: 0; // Важно: разрешает тексту сжиматься и переноситься
+
+		&:not(:last-child) {
+			border-right: 1px solid rgba(70, 163, 88, 0.2);
+			padding-right: 0.9375rem; // Добавляем отступ от линии
+		}
+
+		// Для последнего элемента (Payment Method)
+		&:last-child {
+			flex: 1 1 25%; // Даем ему больше места, если нужно
+			// или можно задать фиксированную ширину:
+			// flex: 0 0 120px;
+		}
+	}
+
+	&__info-label {
+		font-size: 0.875rem;
+		line-height: 1.14;
+	}
+
+	&__info-value {
+		font-weight: 700;
+		font-size: 0.9375rem;
+		line-height: 1.07;
+	}
+
+	&__details {
+		text-align: left;
+		margin-bottom: 1.5rem;
+	}
+
+	&__details-header {
+		font-weight: 700;
+		font-size: 0.9375rem;
+		color: var(--text-header);
+		margin-bottom: 0.75rem;
+	}
+
+	&__details-head {
+		display: grid;
+		grid-template-columns: 2fr 1fr 1fr;
+		font-weight: 500;
+		color: var(--text-header);
+		padding-bottom: 0.6875rem;
+		margin-bottom: 0.6875rem;
+		border-bottom: .0625rem solid rgba(70, 163, 88, 0.5);
+		text-align: right;
+
+		span:first-child {
+			text-align: left;
+		}
+	}
+
+	&__details-list {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		margin-bottom: 1.5rem;
+	}
+
+	// Стили для товаров внутри модалки (похожи на .sidebar-product, но проще)
+	.modal-product-item {
+		display: grid;
+		grid-template-columns: 2fr 1fr 1fr;
+		align-items: center;
+		font-size: 0.875rem;
+		color: var(--text-header);
+		text-align: right;
+
+		&__info {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			text-align: left;
+		}
+		&__img {
+			width: 4.375rem;
+			height: 4.375rem;
+			object-fit: contain;
+			background: var(--background-catalog);
+			border-radius: 0.25rem;
+			padding: 0.125rem;
+		}
+		&__name {
+			font-weight: 500;
+			color: var(--text-header);
+			margin-bottom: .375rem;
+		}
+		&__sku {
+			font-size: 14px;
+			line-height: 1.14;
+			color: var(--text-default);
+			span{
+				color: #a5a5a5;
+			}
+		}
+		&__qty {
+			font-size: 0.875rem;
+			color: var(--text-default);
+		}
+		&__price {
+			font-weight: 600;
+			color: var(--green);
+		}
+	}
+
+	&__details-footer {
+		border-top: 1px solid #eaeaea;
+		padding-top: 1rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+
+	&__details-row {
+		display: flex;
+		justify-content: space-between;
+		font-size: 0.875rem;
+		color: var(--text-header);
+
+		&--total {
+			font-weight: 700;
+			font-size: 1rem;
+			margin-top: 0.5rem;
+			span:last-child {
+				color: var(--green);
+			}
+		}
+	}
+
+	&__message {
+		font-size: 0.8125rem;
+		color: var(--text-default);
+		line-height: 1.4;
+		margin-bottom: 1.5rem;
+	}
+
+	&__footer {
+		display: flex;
+		justify-content: center;
+	}
+
+	&__btn {
+		padding: 12px 30px;
+		font-weight: 700;
+		color: var(--white);
+	}
 }
