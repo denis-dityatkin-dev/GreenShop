@@ -74,7 +74,6 @@ body {
 		&:hover {
 			background-color: var(--green);
 			color: var(--white);
-			
 		}
 	}
 }
@@ -2269,14 +2268,295 @@ body {
 // ================= headerCartBtn ========
 
 .headerCartBtn {
-  position: relative;
+	position: relative;
 }
 .mobile-nav__link.headerCartBtn {
-  position: relative;
+	position: relative;
 }
 
 .mobile-nav__link.headerCartBtn .cart-counter {
-  top: -5px;
-  right: -10px;
-  /* при необходимости подкорректируйте отступы для мобилки */
+	top: -5px;
+	right: -10px;
+	/* при необходимости подкорректируйте отступы для мобилки */
+}
+
+// =========== modal-auth ============
+
+.modal-auth {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 1001;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	opacity: 0;
+	visibility: hidden;
+	transition:
+		opacity 0.3s ease,
+		visibility 0.3s ease;
+
+	&._is-open {
+		opacity: 1;
+		visibility: visible;
+	}
+
+	&__overlay {
+		position: absolute;
+		inset: 0;
+		background-color: rgba(0, 0, 0, 0.5);
+	}
+
+	&__body {
+		position: relative;
+		background-color: var(--white);
+		width: 100%;
+		max-width: 31.25rem; // ~500px как на макете
+		max-height: 90vh;
+		overflow-y: auto;
+		overflow-x: hidden;
+		@include adaptive-value("padding-block", 50, 10, 0);
+		@include adaptive-value("padding-inline", 100, 10, 0);
+		border-radius: 0.5rem;
+		z-index: 1;
+		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+		border-bottom: 0.625rem solid var(--green);
+	}
+
+	&__close {
+		position: absolute;
+		top: 0.8125rem;
+		right: 0.8125rem;
+		font-size: 1.125rem;
+		color: var(--green);
+		background: none;
+		border: none;
+		cursor: pointer;
+		transition: color 0.3s;
+		&:hover {
+			color: var(--text-header);
+		}
+	}
+
+	&__tabs {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: 0.5rem;
+		@include adaptive-value("margin-bottom", 40, 20, 0);
+		font-size: 1.25rem;
+		font-weight: 500;
+	}
+
+	&__tab {
+		background: none;
+		border: none;
+		padding: 0;
+		font-size: inherit;
+		color: var(--text-header);
+		cursor: pointer;
+		transition: color 0.3s;
+		&:hover {
+			color: var(--green);
+		}
+		&._is-active {
+			color: var(--green);
+		}
+	}
+
+	&__tab-sep {
+		font-size: 1.125rem;
+		font-weight: 300;
+	}
+
+	&__form {
+		display: none;
+		text-align: center;
+		&._is-active {
+			display: block;
+		}
+	}
+
+	&__hint {
+		font-size: 0.8125rem;
+		color: var(--text-header);
+		line-height: 1.23;
+		margin-bottom: 0.875rem;
+	}
+
+	&__field {
+		position: relative;
+		margin-bottom: 1.0625rem;
+		&-forgot {
+			text-align: right;
+			font-size: 0.875rem;
+			line-height: 1.14;
+			color: var(--green);
+		}
+
+		input {
+			width: 100%;
+			height: 2.5rem;
+			padding: 0 0.875rem;
+			border: 1px solid #eaeaea;
+			border-radius: 0.3125rem;
+			font-size: 0.875rem;
+			line-height: 1.14;
+			color: var(--text-header);
+			outline: none;
+			transition: border-color 0.3s;
+			&:focus {
+				border-color: var(--green);
+			}
+		}
+
+		&--password {
+			input {
+				padding-right: 2.5rem;
+			}
+
+			// Скрытый реальный инпут — невидим, но участвует в форме
+			.modal-auth__password-real {
+				position: absolute;
+				inset: 0;
+				opacity: 0;
+				pointer-events: none;
+				width: 100%;
+				height: 100%;
+			}
+
+			// Видимое поле с маской
+			.modal-auth__password-mask {
+				font-size: 1.125rem;
+				letter-spacing: 0.125rem;
+
+				// Центрирование по вертикали
+				height: 2.5rem;
+				line-height: 2.5rem;
+				padding-top: 0;
+				padding-bottom: 0;
+
+				&::placeholder {
+					font-size: 0.875rem;
+					letter-spacing: normal;
+					line-height: normal;
+				}
+			}
+		}
+	}
+
+	&__eye {
+		position: absolute;
+		top: 50%;
+		right: 0.8125rem;
+		transform: translateY(-50%);
+		width: 1.25rem;
+		height: 1.25rem;
+		font-size: 1.25rem;
+		border: none;
+		background: none;
+		cursor: pointer;
+		color: var(--text-default);
+		transition: color 0.25s ease;
+
+		&:hover {
+			color: var(--green);
+		}
+
+		// Пароль показан — глазок активного цвета
+		&._is-visible {
+			color: var(--green);
+
+			&:hover {
+				color: var(--text-header);
+			}
+		}
+	}
+
+	&__submit {
+		width: 100%;
+		margin-top: 0.5rem;
+		border-radius: 0.3125rem;
+		padding: 0.75rem 1rem;
+		font-weight: 700;
+		color: var(--white);
+		background-color: var(--green);
+		border: none;
+		cursor: pointer;
+	}
+
+	&__divider {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		margin: 1.25rem 0;
+		font-size: 0.8125rem;
+		color: var(--text-default);
+
+		&::before,
+		&::after {
+			content: "";
+			flex: 1;
+			height: 1px;
+			background-color: #eaeaea;
+		}
+	}
+
+	&__social {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		width: 100%;
+		height: 2.5rem;
+		margin-bottom: 0.75rem;
+		border: 1px solid #eaeaea;
+		border-radius: 0.25rem;
+		background: var(--white);
+		font-size: 0.8125rem;
+		color: var(--text-header);
+		cursor: pointer;
+		transition: border-color 0.3s;
+		&:hover {
+			border-color: var(--green);
+		}
+
+		img {
+			width: 1rem;
+			height: 1rem;
+		}
+	}
+}
+.modal-auth__password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 2.5rem;
+  border: 1px solid #eaeaea;
+  border-radius: 0.3125rem;
+  padding: 0 0.875rem;
+  transition: border-color 0.3s;
+
+  &:focus-within {
+    border-color: var(--green);
+  }
+
+  .modal-auth__password-mask {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 1.125rem;
+    letter-spacing: 0.125rem;
+    line-height: normal;
+    padding: 0;
+
+    &::placeholder {
+      font-size: 0.875rem;
+      letter-spacing: normal;
+    }
+  }
 }
