@@ -6254,6 +6254,7 @@ body._menu-open .mobile-nav {
   display: block;
 }
 .modal-auth__hint {
+  text-align: left;
   font-size: 0.8125rem;
   color: var(--text-header);
   line-height: 1.23;
@@ -6262,12 +6263,17 @@ body._menu-open .mobile-nav {
 .modal-auth__field {
   position: relative;
   margin-bottom: 1.0625rem;
+  display: flex;
+  justify-content: end;
 }
 .modal-auth__field-forgot {
   text-align: right;
   font-size: 0.875rem;
   line-height: 1.14;
   color: var(--green);
+}
+.modal-auth__field-forgot:hover {
+  text-decoration: underline;
 }
 .modal-auth__field input {
   width: 100%;
@@ -6276,7 +6282,7 @@ body._menu-open .mobile-nav {
   border: 1px solid #eaeaea;
   border-radius: 0.3125rem;
   font-size: 0.875rem;
-  line-height: 1.14;
+  line-height: normal;
   color: var(--text-header);
   outline: none;
   transition: border-color 0.3s;
@@ -6284,34 +6290,14 @@ body._menu-open .mobile-nav {
 .modal-auth__field input:focus {
   border-color: var(--green);
 }
+.modal-auth__field input::-moz-placeholder {
+  color: var(--color-price);
+}
+.modal-auth__field input::placeholder {
+  color: var(--color-price);
+}
 .modal-auth__field--password input {
   padding-right: 2.5rem;
-}
-.modal-auth__field--password .modal-auth__password-real {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-  width: 100%;
-  height: 100%;
-}
-.modal-auth__field--password .modal-auth__password-mask {
-  font-size: 1.125rem;
-  letter-spacing: 0.125rem;
-  height: 2.5rem;
-  line-height: 2.5rem;
-  padding-top: 0;
-  padding-bottom: 0;
-}
-.modal-auth__field--password .modal-auth__password-mask::-moz-placeholder {
-  font-size: 0.875rem;
-  letter-spacing: normal;
-  line-height: normal;
-}
-.modal-auth__field--password .modal-auth__password-mask::placeholder {
-  font-size: 0.875rem;
-  letter-spacing: normal;
-  line-height: normal;
 }
 .modal-auth__eye {
   position: absolute;
@@ -6344,7 +6330,7 @@ body._menu-open .mobile-nav {
   font-weight: 700;
   color: var(--white);
   background-color: var(--green);
-  border: none;
+  border: 1px solid transparent;
   cursor: pointer;
 }
 .modal-auth__divider {
@@ -6385,6 +6371,9 @@ body._menu-open .mobile-nav {
   height: 1rem;
 }
 
+/* =========================================
+   Поле пароля с маской
+   ========================================= */
 .modal-auth__password-wrap {
   position: relative;
   display: flex;
@@ -6394,26 +6383,59 @@ body._menu-open .mobile-nav {
   border-radius: 0.3125rem;
   padding: 0 0.875rem;
   transition: border-color 0.3s;
+  box-sizing: border-box;
+  width: 100%;
 }
 .modal-auth__password-wrap:focus-within {
   border-color: var(--green);
 }
 .modal-auth__password-wrap .modal-auth__password-mask {
   width: 100%;
-  height: 100%;
+  height: 2.5rem;
   border: none;
   outline: none;
   background: transparent;
   font-size: 1.125rem;
-  letter-spacing: 0.125rem;
-  line-height: normal;
   padding: 0;
+  padding-right: 2.5rem;
+  color: var(--text-header);
+  box-sizing: border-box;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+  transform: translateY(4px);
+  transition: opacity 0.18s ease, transform 0.18s ease, letter-spacing 0.18s ease;
+  opacity: 1;
 }
 .modal-auth__password-wrap .modal-auth__password-mask::-moz-placeholder {
   font-size: 0.875rem;
   letter-spacing: normal;
+  color: var(--placeholder, #a5a5a5);
+  transform: translateY(-4px);
 }
 .modal-auth__password-wrap .modal-auth__password-mask::placeholder {
   font-size: 0.875rem;
   letter-spacing: normal;
+  color: var(--placeholder, #a5a5a5);
+  transform: translateY(-4px);
+}
+.modal-auth__password-wrap .modal-auth__password-real {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  border: none;
+  padding: 0 0.875rem;
+  font-size: 1.125rem;
+  box-sizing: border-box;
+}
+.modal-auth__password-wrap._is-visible .modal-auth__password-mask {
+  letter-spacing: normal;
+  transform: translateY(0);
+}
+.modal-auth__password-wrap._is-switching .modal-auth__password-mask {
+  opacity: 0;
+  transform: translateY(0.375rem);
 }
