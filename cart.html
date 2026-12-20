@@ -363,7 +363,120 @@
     </a>
   </div>
 </nav>
+		<!-- Модальное окно Login / Register -->
+		<div class="modal-auth" id="modal-auth">
+			<div class="modal-auth__overlay" data-auth-close></div>
+			<div class="modal-auth__body">
+				<button type="button" class="modal-auth__close" data-auth-close aria-label="Закрыть">✕</button>
 
+				<div class="modal-auth__tabs">
+					<button type="button" class="modal-auth__tab _is-active" data-auth-tab="login">Login</button>
+					<span class="modal-auth__tab-sep">|</span>
+					<button type="button" class="modal-auth__tab" data-auth-tab="register">Register</button>
+				</div>
+
+				<!-- Форма Login -->
+				<form class="modal-auth__form _is-active" data-auth-form="login">
+					<p class="modal-auth__hint">Enter your username and password to login.</p>
+					<div class="modal-auth__field">
+						<input type="email" name="email" placeholder="almamun_uxui@outlook.com" required />
+					</div>
+
+					<div class="modal-auth__field modal-auth__field--password">
+						<div class="modal-auth__password-wrap">
+							<input
+								type="text"
+								class="modal-auth__password-mask"
+								placeholder="Password"
+								autocomplete="off"
+								aria-label="Password"
+							/>
+							<input
+								type="password"
+								name="password"
+								class="modal-auth__password-real"
+								required
+								tabindex="-1"
+								aria-hidden="true"
+							/>
+							<button type="button" class="modal-auth__eye icon-hide" aria-label="Показать пароль"></button>
+						</div>
+					</div>
+
+					<a href="#" class="modal-auth__field modal-auth__field-forgot">Forgot Password?</a>
+					<button type="submit" class="modal-auth__submit button">Login</button>
+					<div class="modal-auth__divider"><span>Or login with</span></div>
+					<button type="button" class="modal-auth__social">
+						<img src="./images/login-google.svg" alt="google" /> Continue with Google
+					</button>
+					<button type="button" class="modal-auth__social">
+						<img src="./images/login-facebook.svg" alt="facebook" /> Continue with Facebook
+					</button>
+				</form>
+
+				<!-- Форма Register -->
+				<form class="modal-auth__form" data-auth-form="register">
+					<p class="modal-auth__hint">Enter your email and password to register.</p>
+					<div class="modal-auth__field">
+						<input type="text" name="username" placeholder="Username" required />
+					</div>
+					<div class="modal-auth__field">
+						<input type="email" name="email" placeholder="Enter your email address" required />
+					</div>
+
+					<div class="modal-auth__field modal-auth__field--password">
+						<div class="modal-auth__password-wrap">
+							<input
+								type="text"
+								class="modal-auth__password-mask"
+								placeholder="Password"
+								autocomplete="off"
+								aria-label="Password"
+							/>
+							<input
+								type="password"
+								name="password"
+								class="modal-auth__password-real"
+								required
+								tabindex="-1"
+								aria-hidden="true"
+							/>
+							<button type="button" class="modal-auth__eye icon-hide" aria-label="Показать пароль"></button>
+						</div>
+					</div>
+
+					<div class="modal-auth__field modal-auth__field--password">
+						<div class="modal-auth__password-wrap">
+							<input
+								type="text"
+								class="modal-auth__password-mask"
+								placeholder="Confirm Password"
+								autocomplete="off"
+								aria-label="Confirm Password"
+							/>
+							<input
+								type="password"
+								name="confirm"
+								class="modal-auth__password-real"
+								required
+								tabindex="-1"
+								aria-hidden="true"
+							/>
+							<button type="button" class="modal-auth__eye icon-hide" aria-label="Показать пароль"></button>
+						</div>
+					</div>
+
+					<button type="submit" class="modal-auth__submit button">Register</button>
+					<div class="modal-auth__divider"><span>Or register with</span></div>
+					<button type="button" class="modal-auth__social">
+						<img src="./images/login-google.svg" alt="google" /> Continue with Google
+					</button>
+					<button type="button" class="modal-auth__social">
+						<img src="./images/login-facebook.svg" alt="facebook" /> Continue with Facebook
+					</button>
+				</form>
+			</div>
+		</div>
     <!-- Скрипты -->
     <script src="js/components/burger.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
@@ -385,5 +498,6 @@
     <script src="js/cart-logic.js"></script>
     <!-- Подключаем файл с рендером корзины -->
     <script src="js/cart-page.js"></script>
+    <script src="js/auth-modal.js"></script>
   </body>
 </html>
